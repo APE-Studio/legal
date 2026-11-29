@@ -39,7 +39,7 @@
   <p>Offroad Gauges — APE Studios</p>
 </div></header>
 <main>
-<p><strong>Effective date:</strong> 28 November 2026<br>
+<p><strong>Effective date:</strong> 29 November 2026<br>
 <strong>Developer:</strong> APE Studios<br>
 <strong>Contact:</strong> <a href="mailto:apestudios.io@gmail.com">apestudios.io@gmail.com</a><br>
 <strong>Published at:</strong> <a href="https://apestudios.app/offroad-gauges/privacy/">https://apestudios.app/offroad-gauges/privacy/</a></p>
@@ -138,6 +138,11 @@ whether you drove it.</p>
 drivers can view it, follow it, and save their own copy of it to their phone.
 It is not published on the web or to search engines, and it is not sold or
 used for advertising.</p>
+<p><strong>Which plans Explore lists:</strong> those from the country you are in. The
+phone works out the country itself and sends us only its two-letter code (for
+example IL or US) with the request for the list, never your position. With no
+location permission it uses the region set on the phone instead. We use the
+code to pick the plans and do not store it.</p>
 <p><strong>Unpublishing.</strong> Switch a plan back to private, or delete it, and it is
 removed from our server and from other drivers' lists. Editing a public plan
 updates the public copy. <strong>Copies other drivers already saved stay on their
@@ -252,6 +257,7 @@ iPhone it is Apple, under Apple's (<a href="https://www.apple.com/legal/privacy/
 The roles are the same on both:</p>
 <ul>
 <li><strong>The map</strong> — Google Maps on Android, Apple Maps on iPhone — draws the Map tab, the map behind trip cards, and the map on a shared trip image. Drawing a map means asking that service for it, so the area being viewed is sent to Google or Apple. On the Map tab that area is centred on you, so this amounts to your approximate position; behind a trip card it is the area that trip covered. This is the map service receiving it in order to draw, not us collecting it — we get nothing back.</li>
+<li><strong>Place search</strong> (iPhone) — when you search for a place in the route planner, the text you type and the area of the map you are looking at are sent to Apple, which returns matching places. Apple receives it under Apple's privacy policy; we receive none of it.</li>
 <li><strong>The store</strong> — Google Play Billing on Android, the App Store on iPhone — processes Pro subscriptions and the one-time purchase, and tells our server about the purchase as described under <strong>What we collect</strong>. Payment details are handled entirely by the store; the app never sees or stores payment information.</li>
 <li><strong>The rating prompt</strong> — on Android it opens the app's Play Store listing; on iPhone it is Apple's own rating sheet, which Apple shows or withholds.</li>
 <li><strong>Sign-in</strong> — Sign in with Google or Sign in with Apple, only if you choose it. The provider shows its own account screen and tells us which account you picked so we can create or find your account. The provider learns that you signed in to Offroad Gauges.</li>
@@ -275,7 +281,7 @@ no copy reaches us.</p>
 
 <h2>Permissions</h2>
 <ul>
-<li><strong>Location (precise, while using the app)</strong> — the gauges and trip recording, as described above. As a guest your position is never transmitted to us; it reaches the map service only as the viewport of a map you are looking at. If you sign in, the routes of the trips you record are uploaded to us as described under <strong>Trip backup</strong>, and a plan you make public is uploaded as described under <strong>Plans you make public</strong>.</li>
+<li><strong>Location (precise, while using the app)</strong> — the gauges and trip recording, as described above. As a guest your position is never transmitted to us (Explore sends only a country code, see <a href="#public-plans">Plans you make public</a>); it reaches the map service only as the viewport of a map you are looking at. If you sign in, the routes of the trips you record are uploaded to us as described under <strong>Trip backup</strong>, and a plan you make public is uploaded as described under <strong>Plans you make public</strong>.</li>
 <li><strong>Recording with the screen off</strong> — a recording you started keeps running while the screen is locked, so the route is not cut short mid-drive. On Android this is a foreground service with its ongoing notification; on iPhone it is the location background mode, and iPhone shows its own indicator while it runs. Neither version asks for "always" location access, and neither records when you have not started a trip.</li>
 <li><strong>Motion sensors</strong> (iPhone asks; Android does not) — the pitch and roll dials. Readings never leave the phone.</li>
 <li><strong>Notifications</strong> (Android) — shows the ongoing notification while a trip is recording. Declining it only hides that notification.</li>
