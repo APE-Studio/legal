@@ -46,7 +46,7 @@
 <main>
 <p><em>A Dutch version of this policy is at <a href="nl/">apestudios.app/pott/privacy/nl/</a>. For users in the Netherlands the Dutch text applies; where the two versions differ, the Dutch text prevails.</em></p>
 
-<p><strong>Effective date:</strong> 28 November 2026<br>
+<p><strong>Effective date:</strong> 1 December 2026<br>
 <strong>Developer:</strong> APE Studios, operated by Isabel Maister<br>
 <strong>Contact:</strong> <a href="mailto:apestudios.io@gmail.com">apestudios.io@gmail.com</a><br>
 <strong>Published at:</strong> <a href="https://apestudios.app/pott/privacy/">https://apestudios.app/pott/privacy/</a></p>
@@ -115,16 +115,23 @@ iPhone's Keychain.</p>
 <h2>Players</h2>
 <p><strong>The web link</strong> (apestudios.app/pott/#…): the team's link code sits
 after the # in the address, so it never reaches a server log. The page
-asks our server for that team's view, shows the player only their own
-balance and items, plus the team's pot and what it was spent on (never
-another player's amount), and remembers the last view and the chosen name
-in the browser's local storage on that device. "I paid" sends a message to
-the treasurer; it books nothing. No cookies, no account, no tracking.</p>
+asks our server for that team's view. It shows the names on the team, the
+team's pot and what it was spent on and, once a name is picked, that
+player's balance and items. Players have no account, so the page cannot
+check who is picking: <strong>anyone who has the link can pick any name, see
+that player's balance and items, and then pick another</strong>. The treasurer
+can make a new link at any time; the old one stops working. The page
+remembers the last view and the chosen name in the browser's local storage
+on that device. "I paid" sends a message to the treasurer; it books nothing.
+No cookies, no account, no tracking.</p>
 <p><strong>The app</strong>: a player who joins in the Pott app gets a random,
 anonymous ID from our database, bound to the name they pick. If they say
 yes to notifications, the phone's Apple push token is stored with that
 ID. The camera is used only to scan the team's QR code, and the image is
-not kept. The treasurer can undo a join at any time.</p>
+not kept. The treasurer can undo a join at any time. A phone holds one name
+per team at a time, and a name another phone holds cannot be picked. A
+player can leave the team in the app, join again with the link or team code,
+pick another free name and then see that player's balance.</p>
 <p><strong>Not on the list</strong>: on the web link or in the app, a player
 whose name is missing can write it and wait for the treasurer. The page or
 app keeps a random code for that request on the device, so it can check
@@ -214,7 +221,7 @@ the Netherlands: the Autoriteit Persoonsgegevens).</p>
 <li><strong>No money.</strong> No payments, no payment links, no IBAN, no bank connection.</li>
 <li><strong>No email address.</strong> Not asked from Apple, not asked from players.</li>
 <li><strong>No player accounts.</strong> No sign-up, no password, no profile.</li>
-<li><strong>No other player's amounts</strong> on a player's link or in a player's app.</li>
+<li><strong>No list of who owes what</strong> on the player page or in a player's app. Amounts are shown for one name at a time: the one picked (see Players above).</li>
 <li><strong>No advertising, no tracking, no advertising ID, no data brokers.</strong></li>
 <li><strong>No location, contacts or photo library access.</strong> A receipt is picked with the iOS photo picker, which needs no permission, and stays on the phone.</li>
 </ul>
