@@ -44,8 +44,8 @@
 <strong>Contact:</strong> <a href="mailto:apestudios.io@gmail.com">apestudios.io@gmail.com</a><br>
 <strong>Published at:</strong> <a href="https://apestudios.app/offroad-gauges/privacy/">https://apestudios.app/offroad-gauges/privacy/</a></p>
 
-<p>Offroad Gauges is a gauge cluster for off-road driving: tilt dials, compass, speed,
-altitude, and optional trip recording. It is the same app on Android and on
+<p>Offroad Gauges is a set of gauges for off-road driving: pitch and roll, heading,
+speed, altitude, and optional trip recording. It is the same app on Android and on
 iPhone, backed by the same service, and this one policy describes what
 either version does with your data. Where the two differ — which company
 signs you in, sells the upgrade, or draws the map — it says so.</p>
@@ -84,8 +84,8 @@ ends a guest record permanently in any case.</p>
 <h2>What stays on your device</h2>
 <p><strong>Precise location (GPS).</strong> Used while the app is open to display speed,
 altitude, and heading, and — only when you start a recording — to build the
-route of a trip. Also used to work out the sun's position for the sunset
-readout and the automatic day/night theme.</p>
+route of a trip. Also used to work out the sun's position for the automatic
+day/night theme.</p>
 <p><strong>Your planned routes</strong>, unless you make one public — see
 <a href="#public-plans">Plans you make public</a> below. Plans are not backed up.</p>
 <p><strong>Your trips, if you have not signed in.</strong> Recorded trips, including their
@@ -244,7 +244,7 @@ and an error code, never the error's text.</p>
 
 <h2>What we deliberately do not collect</h2>
 <ul>
-<li><strong>Your location, in analytics.</strong> No coordinates, no routes and no trip names ever go into our analytics events, into advertising, or to any data broker. Routes reach our database only two ways, both for signed-in accounts only: the trip backup described above, handed back only to you, and a plan you choose to make public, shown to other drivers. A further exception is unavoidable and is not us: to <em>draw</em> a map, the map service — Google Maps on Android, Apple Maps on iPhone — must be asked for the map of the area you are looking at, and on the Map tab that area is where you are. See <strong>Third parties</strong> below. Turning to a different tab stops it; nothing about the gauges, the sunset readout, or trip recording needs it.</li>
+<li><strong>Your location, in analytics.</strong> No coordinates, no routes and no trip names ever go into our analytics events, into advertising, or to any data broker. Routes reach our database only two ways, both for signed-in accounts only: the trip backup described above, handed back only to you, and a plan you choose to make public, shown to other drivers. A further exception is unavoidable and is not us: to <em>draw</em> a map, the map service — Google Maps on Android, Apple Maps on iPhone — must be asked for the map of the area you are looking at, and on the Map tab that area is where you are. See <strong>Third parties</strong> below. Turning to a different tab stops it; nothing about the gauges or trip recording needs it.</li>
 <li><strong>Your identity, unless you sign in.</strong> As a guest we hold no account, no email address and no name for you, and we never ask for one. If you do sign in, we hold what your provider hands us — see <strong>Your account</strong> above — and, if you make a plan public, the display name it is published under. Your phone number and your contacts we never collect either way, and on iPhone we do not ask for your name.</li>
 <li><strong>Your advertising ID</strong>, and no advertising or tracking networks. Offroad Gauges shows no ads and does not sell or share data with data brokers.</li>
 <li><strong>Your photos, files, microphone, or camera.</strong></li>
@@ -283,7 +283,7 @@ no copy reaches us.</p>
 <ul>
 <li><strong>Location (precise, while using the app)</strong> — the gauges and trip recording, as described above. As a guest your position is never transmitted to us (Explore sends only a country code, see <a href="#public-plans">Plans you make public</a>); it reaches the map service only as the viewport of a map you are looking at. If you sign in, the routes of the trips you record are uploaded to us as described under <strong>Trip backup</strong>, and a plan you make public is uploaded as described under <strong>Plans you make public</strong>.</li>
 <li><strong>Recording with the screen off</strong> — a recording you started keeps running while the screen is locked, so the route is not cut short mid-drive. On Android this is a foreground service with its ongoing notification; on iPhone it is the location background mode, and iPhone shows its own indicator while it runs. Neither version asks for "always" location access, and neither records when you have not started a trip.</li>
-<li><strong>Motion sensors</strong> (iPhone asks; Android does not) — the pitch and roll dials. Readings never leave the phone.</li>
+<li><strong>Motion sensors</strong> (iPhone asks; Android does not) — pitch and roll. Readings never leave the phone.</li>
 <li><strong>Notifications</strong> (Android) — shows the ongoing notification while a trip is recording. Declining it only hides that notification.</li>
 <li><strong>Internet</strong> — required by the map, store, sign-in, RevenueCat and Supabase services listed above.</li>
 </ul>
