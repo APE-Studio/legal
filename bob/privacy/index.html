@@ -39,7 +39,7 @@
   <p>Bob: Cynical AI Travel Guide — APE Studios</p>
 </div></header>
 <main>
-<p><strong>Effective date:</strong> 25 October 2026
+<p><strong>Effective date:</strong> 3 December 2026
 <strong>Developer:</strong> APE Studios
 <strong>Contact:</strong> <a href="mailto:apestudios.io@gmail.com">apestudios.io@gmail.com</a>
 <strong>Published at:</strong> https://apestudios.app/bob/privacy/</p>
@@ -51,8 +51,11 @@ places near you and, on a walk you start, to notice when you reach the next
 stop — and it is never stored as any kind of history.</strong> Signing in
 is optional — as a guest we hold nothing about you at all. If you sign in
 with Apple, we get your email address and, once, your name — and nothing
-else. There are no ads, no analytics, no trackers, and no data brokers
-anywhere in this app.</p>
+else. The app also records, under a random ID that is not linked to you or
+to your account, that you opened it, how far through the intro you got, and
+that you saw the subscription screen, so we can see what to improve — see
+How the app is used below. There are no ads, no trackers, and no data
+brokers anywhere in this app.</p>
 
 <div class="callout" id="delete">
 <h2>How to delete your account and your data</h2>
@@ -126,6 +129,37 @@ whole time it is on. The app never asks for "always" location access.</p>
 <p>If you decline location access, the map cannot centre on you and nearby
 search will not work — the app is honest about needing it.</p>
 
+<h2>How the app is used (app events)</h2>
+<p>While you use Bob, the app writes short records of what happens in it and
+sends them, in small batches, to our database. If you are offline they wait
+on the phone and are sent later. This happens for guests and for signed-in
+users alike. Each record holds:</p>
+<ul>
+<li><strong>What happened</strong>: that the app was opened (and whether it
+  started fresh), that it went to the background and how many seconds the
+  visit lasted, which step of the intro you reached, that the home screen was
+  shown, that the subscription screen was opened and from where in the
+  app, and that the app asked Apple to show its rating window.</li>
+<li><strong>Technical context</strong>: the app version and build, whether it
+  is an App Store or a test build, the iOS version, the iPhone model, the
+  time, and two random IDs the app makes itself: one for this install of the
+  app and one for each time you open it.</li>
+</ul>
+<p>These records <strong>never contain your location, a place you looked at,
+a place name, a search, your name, your email, your account ID or anything
+you type</strong>. The random install ID is not linked to your account or to
+any other ID (not to RevenueCat's ID either), and it changes if you delete
+and reinstall the app. Like any request on the internet, sending them shows
+our server your IP address; we do not store it with the records.</p>
+<p><strong>Why:</strong> to see which parts of the app people reach (for
+example how many get through the intro) and to find and fix problems. We do
+not use them for advertising, we do not sell them, and we do not combine them
+with data from other companies.</p>
+<p><strong>Where and how long:</strong> in our database at Supabase, in
+Seoul, South Korea, for up to two years, then they are deleted. South Korea
+is covered by the European Commission's adequacy decision, which allows
+personal data to go there from the EU without further safeguards.</p>
+
 <h2>Narration</h2>
 <p>When Bob talks about a place, the writing and the voice may be generated in
 the cloud:</p>
@@ -181,8 +215,9 @@ load the subscription offer.</p>
 <ul>
 <li><strong>No location history.</strong> Nothing you look at, tap, or listen to is stored
   against you or anyone.</li>
-<li><strong>No analytics and no trackers.</strong> The app contains no analytics SDK, no
-  advertising ID collection, no ads, and no crash-reporting service.</li>
+<li><strong>No tracking.</strong> The app contains no third-party analytics SDK, no
+  advertising ID collection, no ads, and no crash-reporting service. The only
+  usage records are our own app events, described above.</li>
 <li><strong>No microphone, camera, contacts, or photos.</strong> Bob talks; it does not
   listen.</li>
 </ul>
@@ -200,8 +235,8 @@ load the subscription offer.</p>
   behind our own server; it receives place names and article text, never your
   identity.</li>
 <li><strong>Supabase</strong> (supabase.com) — hosts our database and server functions:
-  your account, the prepared place guides, and the narration proxy. It stores
-  this on our behalf and does not use any of it for its own purposes.</li>
+  your account, the app events, the prepared place guides, and the narration
+  proxy. It stores this on our behalf and does not use any of it for its own purposes.</li>
 <li><strong>RevenueCat</strong> (revenuecat.com) — checks and records your subscription
   as our processor, as described under Subscriptions and payment.</li>
 </ul>
@@ -239,7 +274,9 @@ can:</p>
 
 <h2>Data retention</h2>
 <p>Your account is kept until you delete it, and deleting it removes the
-profile stored with it at the same moment. Ordinary technical server logs
+profile stored with it at the same moment. App events are kept for up to two
+years and then deleted automatically; because they are not linked to your
+account, deleting your account does not remove them. Ordinary technical server logs
 (the kind every web service produces) are short-lived and are not used to
 build any profile of you.</p>
 
