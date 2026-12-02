@@ -40,7 +40,7 @@
   <p>0-0-2: Pickleball Score Watch — APE Studios</p>
 </div></header>
 <main>
-<p><strong>Effective date:</strong> 2 December 2026<br>
+<p><strong>Effective date:</strong> 3 December 2026<br>
 <strong>Developer:</strong> APE Studios, operated by Isabel Maister<br>
 <strong>Contact:</strong> <a href="mailto:apestudios.io@gmail.com">apestudios.io@gmail.com</a><br>
 <strong>Published at:</strong> <a href="https://apestudios.app/pickleball/privacy/">https://apestudios.app/pickleball/privacy/</a></p>
@@ -48,10 +48,14 @@
 <p>0-0-2: Pickleball Score Watch is a pickleball scorer for Apple Watch,
 with an iPhone companion for match history, stats and settings.</p>
 
-<p>The short version: <strong>we collect nothing.</strong> There is no account
-and no sign-in. There are no ads, no analytics, no tracking and no
-third-party code in the app. Your matches and players stay on your devices
-and in your own iCloud, where we cannot see them.</p>
+<p>The short version: there is no account and no sign-in, and there are no
+ads, no analytics and no tracking. Your matches and players stay on your
+devices and in your own iCloud, where we cannot see them. The only thing
+that leaves your devices is an anonymous purchase record: the one-time
+unlock is checked through <strong>RevenueCat</strong>, which receives a
+random ID and, if you buy, Apple's purchase record (see
+<a href="#purchase">In-app purchase</a>). No match, player or health data is
+ever part of it.</p>
 
 <div class="callout" id="health">
 <h2>Apple Health (HealthKit)</h2>
@@ -80,15 +84,31 @@ Account. We have no access to it and cannot see, read or restore it.</p>
 <p>While you play, a Live Activity on your iPhone shows the live score.
 It is made on your devices. Nothing is sent to us.</p>
 
-<h2>In-app purchase</h2>
-<p>There is one optional purchase: a one-time unlock. Apple handles the
-payment through your Apple Account. We get no payment details, no card and
-no Apple ID.</p>
+<h2 id="purchase">In-app purchase</h2>
+<p>There is one optional purchase: a one-time unlock. Apple takes the
+payment through your Apple Account; we never see your card or your Apple
+Account. To show the price, check whether the unlock is active and restore
+it on your other devices, the app uses <strong>RevenueCat</strong>
+(revenuecat.com), a purchase service that acts on our behalf.</p>
+<ul>
+<li><strong>What RevenueCat receives:</strong> a random ID the app creates (it is not your name, email or Apple Account), the app version, device model, iOS or watchOS version and language, your App Store country and currency, the IP address any internet request carries, and — when you buy or restore — the purchase record Apple issues: which product, the price, the date and Apple's transaction IDs.</li>
+<li><strong>What it is used for:</strong> unlocking the purchase, restoring it on your other devices, and our own anonymous sales totals. Not for advertising, not for tracking you across apps, not sold.</li>
+<li><strong>Linked to you?</strong> No. There is no account, so the random ID cannot be tied to who you are.</li>
+<li><strong>How long:</strong> RevenueCat keeps the record while the purchase exists and as long as needed for accounting; you can ask us to delete it (see Your rights).</li>
+</ul>
+<p>RevenueCat's privacy policy:
+<a href="https://www.revenuecat.com/privacy/">https://www.revenuecat.com/privacy/</a>.
+Even if you never buy anything, the app contacts RevenueCat when it starts
+and when the unlock screen opens, to get the price and check whether the
+unlock is active, using the same random ID. It never receives your matches,
+your players, your scores or any health data.</p>
 
 <h2>What we collect</h2>
-<p>Nothing. The app does not send any data to us or to any other company.
-No name, no email, no location, no device ID, no usage data, no crash
-reports of our own. (If you turn on "Share with App Developers" in iOS
+<p>Only the anonymous purchase record described under
+<a href="#purchase">In-app purchase</a>, held for us by RevenueCat. Nothing
+else is sent to us or to any other company: no name, no email, no location,
+no matches, no players, no health data, no usage data, no crash reports of
+our own. (If you turn on "Share with App Developers" in iOS
 settings, Apple may pass us anonymous crash reports. That is Apple's
 setting, and you can turn it off at any time.)</p>
 
@@ -96,7 +116,7 @@ setting, and you can turn it off at any time.)</p>
 <ul>
 <li><strong>No account, no sign-in.</strong></li>
 <li><strong>No ads, no analytics, no tracking, no advertising ID.</strong></li>
-<li><strong>No third-party SDKs.</strong> Only Apple's own frameworks.</li>
+<li><strong>One third-party SDK, for the purchase only.</strong> RevenueCat checks and restores the unlock, as described above. Everything else is Apple's own frameworks.</li>
 <li><strong>No reading of health data.</strong> It only writes workouts.</li>
 <li><strong>No servers of ours.</strong> There is nowhere on our side for your data to go.</li>
 </ul>
@@ -119,13 +139,23 @@ setting, and you can turn it off at any time.)</p>
 <p>Apple provides the watch, the iPhone, iCloud, Apple Health and the App
 Store, under Apple's privacy policy
 (<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>).
-No other company is involved.</p>
+RevenueCat handles the purchase record, as described under
+<a href="#purchase">In-app purchase</a>
+(<a href="https://www.revenuecat.com/privacy/">https://www.revenuecat.com/privacy/</a>).
+No other company is involved. The only network requests the app makes are
+to Apple (iCloud, the App Store) and to RevenueCat, for the purchase.</p>
 
 <h2>If you are in the EEA, the UK or Switzerland</h2>
-<p>We do not collect or process your personal data. Your matches, players
-and workouts are held by you, on your devices and in your Apple Account,
-under Apple's terms. You can still write to us with any question and you
-may complain to your data protection authority.</p>
+<p>Your matches, players and workouts are held by you, on your devices and
+in your Apple Account, under Apple's terms; we do not process them. We
+(APE Studios, operated by Isabel Maister) are the controller of the
+anonymous purchase record only. RevenueCat processes it for us as our
+processor, in the United States, under its data processing terms and the EU
+Standard Contractual Clauses. Our legal basis is performing the contract you
+enter when you buy the unlock (unlocking and restoring it) and our
+legitimate interest in anonymous sales totals. You may object, ask for
+access or deletion (see Your rights), and complain to your data protection
+authority.</p>
 
 <h2>Children</h2>
 <p>The app is not directed at children. We do not collect personal
@@ -133,9 +163,14 @@ information from anyone, including children.</p>
 
 <h2>Your rights</h2>
 <p>Everything the app stores is on your devices and in your own iCloud,
-under your control (see Deleting your data). We hold nothing about you, so
-there is nothing on our side to find, export, correct or erase. You are
-always welcome to write to
+under your control (see Deleting your data). The only thing held off your
+devices is the anonymous purchase record at RevenueCat. Because it carries
+no name or email, we can only find yours from the order ID in Apple's
+receipt email: send it to us and we will ask RevenueCat to show or delete
+that record (deleting it does not take back the unlock you paid for; Apple
+keeps the purchase, and Restore Purchases brings it back). There is nothing
+else on our side to find, export, correct or erase. You are always welcome
+to write to
 <a href="mailto:apestudios.io@gmail.com">apestudios.io@gmail.com</a>.</p>
 
 <h2>Changes</h2>
