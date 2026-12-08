@@ -427,10 +427,10 @@ a:focus-visible, summary:focus-visible {
     justify-content: flex-end;
     padding: 62svh 12px 8svh;
   }
-  .hero { padding-top: 46svh; }
+  .hero { padding-top: 50svh; }
   .hero h1 { font-size: clamp(2.6rem, 13vw, 3.4rem); }
   .hero-promise { font-size: 1.15rem; margin-top: 14px; }
-  .hero-sub { font-size: .98rem; }
+  .hero-sub { display: none; }
   .card {
     background: rgba(0, 0, 0, .9);
     -webkit-backdrop-filter: blur(10px);
@@ -470,7 +470,7 @@ a:focus-visible, summary:focus-visible {
   .pb-motion .court .serve-path { transition: d .45s var(--ease); }
   .pb-motion .call-num.is-tick { animation: tick .32s var(--ease); }
 
-  /* Screens arrive as their chapter does (story.1.js adds .is-in). */
+  /* Screens arrive as their chapter does (story.2.js adds .is-in). */
   .pb-motion .watch, .pb-motion .lock, .pb-motion .phone {
     opacity: 0;
     transform: translate3d(0, 60px, 0) rotate(-3deg);

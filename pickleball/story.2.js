@@ -111,9 +111,9 @@
           n = marks[i];
           var next = steps[i + 1];
           if (next && marks[i + 1] !== marks[i]) {
-            // 0 when this chapter's middle passes the focus line, 1 when the next one's top does.
-            var mid = r.top + r.height * 0.5;
-            var p = (focus - mid) / Math.max(1, next.getBoundingClientRect().top - mid);
+            // The rallies in between play as the next chapter comes up the screen:
+            // 0 when its top enters at the bottom, 1 when it reaches the focus line.
+            var p = (vh - next.getBoundingClientRect().top) / (vh - focus);
             if (p > 0) n = Math.round(marks[i] + (marks[i + 1] - marks[i]) * Math.min(1, p));
           }
         }
