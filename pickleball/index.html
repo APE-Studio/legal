@@ -53,9 +53,13 @@
   <div class="court-panel" aria-hidden="true">
     <svg class="court" viewBox="0 0 300 560" preserveAspectRatio="xMidYMid meet">
       <defs>
-        <radialGradient id="sun" cx="78%" cy="8%" r="80%">
-          <stop offset="0" stop-color="#FFF6D8" stop-opacity=".28"/>
-          <stop offset=".55" stop-color="#FFF6D8" stop-opacity="0"/>
+        <radialGradient id="flood" cx="88%" cy="4%" r="75%">
+          <stop offset="0" stop-color="#F4F8FF" stop-opacity=".3"/>
+          <stop offset=".6" stop-color="#F4F8FF" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="flood2" cx="10%" cy="98%" r="70%">
+          <stop offset="0" stop-color="#F4F8FF" stop-opacity=".18"/>
+          <stop offset=".6" stop-color="#F4F8FF" stop-opacity="0"/>
         </radialGradient>
       </defs>
       <rect class="surround" x="0" y="0" width="300" height="560"/>
@@ -77,7 +81,8 @@
         <path class="serve-path" d="M150 452 L50 220"/>
         <circle class="ball" cx="150" cy="452" r="8"/>
       </g>
-      <rect x="0" y="0" width="300" height="560" fill="url(#sun)" pointer-events="none"/>
+      <rect x="0" y="0" width="300" height="560" fill="url(#flood)" pointer-events="none"/>
+      <rect x="0" y="0" width="300" height="560" fill="url(#flood2)" pointer-events="none"/>
     </svg>
     <div class="call">
       <p class="call-num"><span class="call-text">0-0-2</span></p>
@@ -88,7 +93,7 @@
   <!-- 1. Saturday, court 3 -->
   <section class="hero step" data-call="0" aria-labelledby="hero-title">
     <div class="card">
-      <p class="hero-day">Saturday, 10 a.m., court 3</p>
+      <p class="hero-day">Saturday night, court 3</p>
       <h1 id="hero-title">Who’s serving?</h1>
       <p class="hero-promise">The score, the server and the call, on your wrist. Your phone stays in the bag.</p>
       <p class="hero-sub">Pickleball Score Watch is a score keeper for Apple Watch, with a light iPhone app for your history and stats. This is one game with it: you and Maya against Priya and Marcus, doubles to 11.</p>
@@ -111,12 +116,12 @@
   <!-- 3. One tap per rally -->
   <section class="ch step" data-call="17" aria-labelledby="tap-title">
     <div class="card">
-      <p class="beat-step">Seven minutes in</p>
+      <p class="beat-step">Eight minutes in</p>
       <h2 id="tap-title">One tap per rally. 9-4-2.</h2>
-      <p>Win the rally, tap the top half. Lose it, tap the bottom. The watch moves the score, the server number and the side-out for you, and the side that serves is lit lime, big enough to read in the sun.</p>
+      <p>Win the rally, tap the top half. Lose it, tap the bottom. The watch moves the score, the server number and the side-out for you, and the side that serves is lit lime, big enough to read from the baseline, under the lights.</p>
       <p class="aside">Every point is a light tap on your wrist. A side-out feels different, so you know without looking.</p>
       <figure class="watch">
-        <img src="/assets/pickleball/watch-9-4-2-1.webp" width="416" height="496" loading="lazy" decoding="async" alt="The score on Apple Watch at 7:52: us 9 in lime and serving, them 4, the call 9-4-2">
+        <img src="/assets/pickleball/watch-9-4-2-1.webp" width="416" height="496" loading="lazy" decoding="async" alt="The score on Apple Watch at 8:14: us 9 in lime and serving, them 4, the call 9-4-2">
       </figure>
     </div>
   </section>
@@ -128,7 +133,7 @@
       <h2 id="bag-title">The phone stays in the bag.</h2>
       <p>Nothing to unlock between points. If you do pick up your iPhone, the live score is already on the Lock Screen and in the Dynamic Island.</p>
       <figure class="lock">
-        <img src="/assets/pickleball/live-9-4-2-1.webp" width="1206" height="520" loading="lazy" decoding="async" alt="The Live Activity on the iPhone Lock Screen: us 9, them 4, live, 9-4-2, server 2, 7:52, to 11">
+        <img src="/assets/pickleball/live-9-4-2-1.webp" width="1206" height="520" loading="lazy" decoding="async" alt="The Live Activity on the iPhone Lock Screen: us 9, them 4, live, 9-4-2, server 2, 8:26, to 11">
       </figure>
     </div>
   </section>
@@ -141,7 +146,7 @@
       <p>Priya and Marcus take the serve back. The lime moves to their half, the call turns around to 5-9-1, and the watch says who serves next. The score is the one thing nobody on court has to keep in their head.</p>
       <p class="aside">Mis-tapped? Undo is right there on the score.</p>
       <figure class="watch">
-        <img src="/assets/pickleball/watch-5-9-1-1.webp" width="416" height="496" loading="lazy" decoding="async" alt="The score on Apple Watch after a side-out: them 5 in lime and serving, us 9, the call 5-9-1">
+        <img src="/assets/pickleball/watch-5-9-1-1.webp" width="416" height="496" loading="lazy" decoding="async" alt="The score on Apple Watch at 9:35, after a side-out: them 5 in lime and serving, us 9, the call 5-9-1">
       </figure>
     </div>
   </section>
@@ -170,7 +175,7 @@
       <p>The game is on your iPhone before you’ve found your water bottle. History keeps the score, the rules, how long it took and who won. Add Maya as your partner and Priya and Marcus as the other side, and Stats starts to show who you win with.</p>
     </div>
     <figure class="phone">
-      <img src="/assets/pickleball/phone-history-1.webp" width="600" height="1305" loading="lazy" decoding="async" alt="History on iPhone: the 11-7 doubles game on Saturday, Dec 5 at 10:01 AM on top, marked W, then earlier games">
+      <img src="/assets/pickleball/phone-history-1.webp" width="600" height="1305" loading="lazy" decoding="async" alt="History on iPhone: the 11-7 doubles game on Saturday, Dec 5 at 9:30 PM on top, marked W, then earlier games">
     </figure>
   </section>
 

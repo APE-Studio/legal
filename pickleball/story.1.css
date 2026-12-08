@@ -6,8 +6,8 @@
   --black: #000;
   --surface: #1C1C1E;
   --lime: #D4F00F;
-  --court: #1F4A66;
-  --surround: #2C5A47;
+  --court: #1B4560;
+  --surround: #22493B;
   --line: #EEF2E6;
   --text: #fff;
   --muted: rgba(255, 255, 255, .64);
@@ -349,6 +349,7 @@ a:focus-visible, summary:focus-visible {
   margin: 0 auto;
   padding: clamp(100px, 14vw, 180px) var(--gutter) clamp(60px, 8vw, 100px);
   position: relative;
+  overflow-x: clip;
 }
 .close-call {
   font: 900 clamp(6rem, 24vw, 19rem)/.8 var(--font);

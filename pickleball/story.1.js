@@ -1,6 +1,6 @@
 /* Pickleball Score Watch story page (APE-Studio/ape-brain#126).
  * Plays one real doubles game on the court as you scroll: the rallies the
- * Watch screenshots come from, 0-0-2 → 9-4-2 → 5-9-1 → 11-7, one call per
+ * Watch screenshots come from, 0-0-2 → 9-4-2 (8:14) → 5-9-1 (9:35) → 11-7 (12:01), one call per
  * rally, with doubles side-out rules. Each chapter's data-call is the rally
  * count its screen shows; between chapters the court steps through the calls
  * in between. Under prefers-reduced-motion the court jumps, nothing animates. */
@@ -8,7 +8,7 @@
   // u = we won the rally, t = they did. Same string as the store-shot game.
   var RALLIES = "uuuuttttt" + "uuuuuuut" + "tt" + "ttuuuu";
   // Game clock (seconds) at the rally counts the Watch screens show.
-  var CLOCK = [[0, 0], [17, 472], [19, 571], [25, 721]];
+  var CLOCK = [[0, 0], [17, 494], [19, 575], [25, 721]];
 
   function play() {
     var s = { us: 0, them: 0, serving: "us", server: 2, over: false };
