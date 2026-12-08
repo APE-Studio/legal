@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Offroad Gauges — 4x4 Trail Maps &amp; Inclinometer</title>
-<meta name="description" content="Find offroad trails near you, rated easy, medium or hard, and drive them with a live pitch and roll inclinometer. Offroad Gauges for iPhone, free to start.">
+<meta name="description" content="Find an offroad trail near you, rated easy to hard, see every climb before you go, and drive it with a live pitch and roll inclinometer. Offroad Gauges for iPhone, free to start.">
 <link rel="canonical" href="https://apestudios.app/offroad-gauges/">
 <meta name="apple-itunes-app" content="app-id=6822019733">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="APE Studios">
 <meta property="og:title" content="Offroad Gauges — 4x4 Trail Maps &amp; Inclinometer">
-<meta property="og:description" content="Offroad trails near you, rated easy to hard. Live pitch and roll when you drive them.">
+<meta property="og:description" content="Find a trail, drive it, keep the day. Offroad trails near you, every climb before you go, and live pitch and roll on the way up.">
 <meta property="og:url" content="https://apestudios.app/offroad-gauges/">
 <meta property="og:image" content="https://apestudios.app/assets/og/offroad-gauges-2.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": "Offroad Gauges",
-  "description": "A pitch and roll inclinometer app for 4x4 drivers and overlanders. See your tilt live, record every drive and share the route.",
+  "description": "Offroad trails near you in the US, Israel, Europe and Australia, rated easy to hard, with an elevation chart for every climb. Drive them with a live pitch and roll inclinometer, record the drive and share it.",
   "url": "https://apestudios.app/offroad-gauges/",
   "image": "https://apestudios.app/assets/og/offroad-gauges-2.jpg",
   "operatingSystem": "iOS",
@@ -32,95 +32,236 @@
   "publisher": { "@type": "Organization", "name": "APE Studios", "url": "https://apestudios.app/" }
 }
 </script>
-<meta name="theme-color" content="#F5EFDF">
+<meta name="theme-color" content="#2E4034">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&family=Syne:wght@600;700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/studio/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/ape.15.css">
-<link rel="stylesheet" href="/themes/offroad.css">
+<link rel="preload" as="image" href="/assets/offroad/story-forest-2400.webp" media="(min-width: 820px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/offroad/story-trailhead.webp" media="(max-width: 819.98px)" fetchpriority="high">
+<link rel="stylesheet" href="/offroad-gauges/story.1.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="/offroad-gauges/story.1.js" defer></script>
 <script src="/visits.1.js" defer></script>
 </head>
-<body class="theme-offroad page">
-  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
-  <div class="landing-stage">
-    <div class="page-chrome">
-      <a class="studio-link" href="/">← APE Studios</a>
-      <div class="app-hero">
-        <div class="app-copy">
-          <span class="app-chip is-live">iPhone · On the App Store</span>
-          <h1>Offroad Gauges</h1>
-          <p class="lede">Find an offroad trail near you, rated easy, medium or hard. Then drive it with live pitch and roll on your dash. Free to start.</p>
-          <ul class="points">
-            <li>Explore trails near you, filtered by easy, medium or hard</li>
-            <li>Save a route, with a button to get you to the start</li>
-            <li>Know your angle: a horizon that leans with you, marked at 20° and 30°</li>
-            <li>Press REC and it keeps your route and your steepest climb</li>
-          </ul>
-          <p class="badges">
-            <a href="https://apps.apple.com/app/id6822019733">
-              <img alt="Download on the App Store" width="120" height="40" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83">
-            </a>
-          </p>
+<body class="og">
+
+<header class="og-bar">
+  <a class="og-brand" href="/offroad-gauges/" aria-label="Offroad Gauges">
+    <img src="/assets/offroad/icon-160.webp" width="40" height="40" alt="">
+    <span>Offroad Gauges</span>
+  </a>
+  <a class="og-studio" href="/">APE Studios</a>
+</header>
+
+<main>
+
+  <!-- 1. Morning, at the trailhead -->
+  <section class="hero" id="morning" aria-labelledby="hero-title">
+    <picture class="hero-photo">
+      <source media="(min-width: 820px)" srcset="/assets/offroad/story-forest-1400.webp 1400w, /assets/offroad/story-forest-2400.webp 2400w" sizes="100vw">
+      <img src="/assets/offroad/story-trailhead.webp" srcset="/assets/offroad/story-trailhead-540.webp 540w, /assets/offroad/story-trailhead.webp 864w" sizes="100vw" width="864" height="1536" alt="A green 4x4 at a muddy forest trailhead in early morning light" fetchpriority="high">
+    </picture>
+    <div class="hero-copy">
+      <p class="hero-day">Saturday, first light</p>
+      <h1 id="hero-title"><span>Saturday.</span> <span>Where do we drive?</span></h1>
+      <p class="hero-promise">Find a trail, drive it, keep the day.</p>
+      <p class="hero-sub">Offroad Gauges for iPhone finds offroad trails near you, shows every climb before you go, reads your angle on the way up, and keeps the drive. Free to start.</p>
+      <p class="store">
+        <a class="store-badge" href="https://apps.apple.com/app/id6822019733">
+          <img alt="Download on the App Store" width="150" height="50" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83">
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 2 + 3. Find it, know it: one aerial photo across both -->
+  <section class="ch" id="find" aria-labelledby="find-title">
+    <div class="ch-photo">
+      <img src="/assets/offroad/story-aerial.webp" srcset="/assets/offroad/story-aerial-540.webp 540w, /assets/offroad/story-aerial.webp 864w" sizes="(min-width: 820px) 50vw, 100vw" width="864" height="1536" loading="lazy" decoding="async" alt="From above: a single 4x4 on a dirt track winding through a pine forest">
+    </div>
+    <div class="ch-body">
+      <article class="beat">
+        <p class="beat-step">Find it</p>
+        <h2 id="find-title">Trails near you, rated easy to hard.</h2>
+        <p>Explore lists offroad trails near you, nearest first, in the United States, Israel, Europe and Australia. Each one shows the miles, the time it takes and how hard it is. Tap the heart to keep one for Saturday.</p>
+        <figure class="phone">
+          <img src="/assets/offroad/shot-explore.webp" width="600" height="1305" loading="lazy" decoding="async" alt="Explore in Offroad Gauges: trails near Moab, Utah, each with its map, miles, time and a Hard rating">
+        </figure>
+      </article>
+      <article class="beat" id="know" aria-labelledby="know-title">
+        <p class="beat-step">Know it</p>
+        <h2 id="know-title">See every climb before you leave home.</h2>
+        <p>Open a trail and its elevation chart shows the climbs and the drops, with the steepest grade. Colour the line by slope to see where it goes past 20° and 30°.</p>
+        <figure class="phone">
+          <img src="/assets/offroad/shot-elevation.webp" width="600" height="1305" loading="lazy" decoding="async" alt="The elevation chart for Hell's Revenge: 796 ft up, 949 ft down, 23% max grade">
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. Drive it: the climb -->
+  <section class="ch ch-flip" id="drive" aria-labelledby="drive-title">
+    <div class="ch-photo">
+      <img src="/assets/offroad/story-climb.webp" srcset="/assets/offroad/story-climb-540.webp 540w, /assets/offroad/story-climb.webp 864w" sizes="(min-width: 820px) 50vw, 100vw" width="864" height="1536" loading="lazy" decoding="async" alt="The 4x4 tilted hard on a steep rock climb, dust in the low sun">
+    </div>
+    <div class="ch-body">
+      <article class="beat">
+        <p class="beat-step">Drive it</p>
+        <h2 id="drive-title">Halfway up, it gets steep.</h2>
+        <div class="tilt" aria-hidden="true">
+          <svg class="tilt-ring" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" />
+            <g class="tilt-horizon"><line x1="10" y1="60" x2="110" y2="60" /></g>
+          </svg>
+          <p class="tilt-read"><span class="tilt-num" data-tilt-to="20">20</span><span class="tilt-deg">°</span><span class="tilt-label">roll</span></p>
         </div>
-        <div class="app-visual">
-          <div class="phone">
-            <img src="/assets/offroad/trail.webp" width="390" height="844" alt="Offroad Gauges, built for the trail: a 4x4 on a forest track" fetchpriority="high">
-          </div>
-        </div>
+        <p>Tap the tilt chip on the map and the inclinometer opens: pitch and roll in numbers, and a horizon that leans with you inside a ring marked at 20° and 30°. Mount your phone at any angle, tap Set level once, and it reads your vehicle, not your phone.</p>
+        <p class="aside">No signal up here? The gauges and the trip recorder don’t need one.</p>
+        <figure class="phone">
+          <img src="/assets/offroad/shot-angle.webp" width="600" height="1305" loading="lazy" decoding="async" alt="The inclinometer on the map: roll 20°, right side down, pitch 0°, level">
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Keep it: dusk at camp -->
+  <div class="night">
+    <section class="ch" id="keep" aria-labelledby="keep-title">
+      <div class="ch-photo">
+        <img src="/assets/offroad/story-camp.webp" srcset="/assets/offroad/story-camp-540.webp 540w, /assets/offroad/story-camp.webp 864w" sizes="(min-width: 820px) 50vw, 100vw" width="864" height="1536" loading="lazy" decoding="async" alt="Dusk at camp: the 4x4 parked by a lit tent under the pines">
       </div>
-      <section class="app-more" aria-label="About Offroad Gauges">
-        <div>
-          <h2>What Offroad Gauges does</h2>
-          <p>Looking for somewhere to drive? Explore lists offroad routes near you that Offroad Gauges and other drivers have made public, in the United States and Israel so far. Filter by easy, medium or hard and by length, save one as a plan and tap to get to the start. Import a GPX file and it is saved as a plan too.</p>
-          <p>Halfway up, it gets steep. Offroad Gauges turns your phone into a pitch and roll inclinometer. It shows your vehicle’s front-to-back and side-to-side tilt in real time: both angles in numbers, and a horizon that leans with you inside a ring marked at 20° and 30°. Pitch also reads as a grade %.</p>
-          <p>Set your own roll and pitch limits, from 15° to 45°. The tilt alarm beeps and buzzes when you reach one while the map is on screen.</p>
-          <p>Press REC and the drive is kept: distance, top speed, steepest climb, steepest descent, hardest roll, and your route on a map. Back at camp, the trip becomes a share card you can post, and the hard climbs earn you stickers.</p>
-          <p>Also inside: a live map that draws your route as you drive, speed, heading and altitude, 20 collectible stickers, and ten driver levels.</p>
+      <div class="ch-body">
+        <article class="beat">
+          <p class="beat-step">Keep it</p>
+          <h2 id="keep-title">Back at camp, the day becomes a share card.</h2>
+          <p>Press REC at the trailhead and the drive is kept: distance, top speed, steepest tilt, total climb, your route on a map and the photos you took on the way. Every trip becomes a share card you can post.</p>
+          <figure class="phone">
+            <img src="/assets/offroad/shot-share.webp" width="600" height="1305" loading="lazy" decoding="async" alt="Share this trip: a card with the route on a map, 1.0 mi, time and top speed">
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. The rest, short -->
+    <section class="rest" id="more" aria-labelledby="rest-title">
+      <h2 id="rest-title">Also in the truck</h2>
+      <ul class="rest-grid">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5l2.5 2.5L16 12"/></svg>
+          <h3>Open seasons</h3>
+          <p>Trails in the US show when the Forest Service or BLM opens them.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg>
+          <h3>Tilt alarm</h3>
+          <p>Set roll and pitch limits from 15° to 45°. It beeps and buzzes when you reach one.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 20 4l-7.5 16-2-6.5z"/></svg>
+          <h3>Start navigation</h3>
+          <p>One tap gets you to the start of the trail, or puts the route on your map.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l4 4v13H6z"/><path d="M14.5 3.5v4.5H19M9 13l2.5 2.5L9 18M13 18h3"/></svg>
+          <h3>GPX import</h3>
+          <p>Import a GPX file and it is saved as a plan, with its line on your map.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.5" r="6"/><path d="M8.5 14.5 7 21l5-2.5 5 2.5-1.5-6.5"/></svg>
+          <h3>Stickers and levels</h3>
+          <p>The hard climbs earn stickers. Twenty to collect, and ten driver levels.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17 18.5z"/><path d="M12 16v-5M9.8 13 12 10.8l2.2 2.2"/></svg>
+          <h3>Drives that move with you</h3>
+          <p>Sign in with Apple and your drives back up, so a new phone starts with your logbook in it.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="start" id="start" aria-labelledby="start-title">
+      <h2 id="start-title">How to start</h2>
+      <ol class="steps">
+        <li><h3>Download it free</h3><p>Offroad Gauges is on the App Store for iPhone and iPad.</p></li>
+        <li><h3>Pick a trail</h3><p>Open Explore and choose one near you, by length and difficulty.</p></li>
+        <li><h3>Drive it</h3><p>Start navigation gets you to the start. Press REC and go.</p></li>
+      </ol>
+    </section>
+
+    <section class="faq" id="questions" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details>
+        <summary>Where are the trails?</summary>
+        <p>In the United States, Israel, Europe and Australia. Explore shows the country you are in.</p>
+      </details>
+      <details>
+        <summary>How do I calibrate the inclinometer?</summary>
+        <p>Mount your phone at any angle and tap Set level once. From then on the gauges read your vehicle, not your phone.</p>
+      </details>
+      <details>
+        <summary>Does it work offline?</summary>
+        <p>The gauges and the trip recorder need no signal at all. Explore needs a connection to load trails.</p>
+      </details>
+      <details>
+        <summary>Which vehicles does it work with?</summary>
+        <p>Any SUV, truck or 4x4.</p>
+      </details>
+      <details>
+        <summary>Is Offroad Gauges free?</summary>
+        <p>Every gauge is free, and three saved trips are free forever. Offroad Gauges Pro keeps every drive, with a 7-day free trial on the yearly plan.</p>
+      </details>
+    </section>
+
+    <!-- Close: over the fire -->
+    <section class="fire" id="fire" aria-labelledby="fire-title">
+      <div class="fire-photo">
+        <img src="/assets/offroad/story-fire.webp" srcset="/assets/offroad/story-fire-540.webp 540w, /assets/offroad/story-fire.webp 864w" sizes="(min-width: 820px) 60vw, 100vw" width="864" height="1536" loading="lazy" decoding="async" alt="A campfire under the stars, two enamel mugs on a log, the 4x4 behind">
+      </div>
+      <div class="fire-copy">
+        <h2 id="fire-title">Next Saturday starts on the map.</h2>
+        <p>Find a trail near you tonight. Every gauge is free, and three saved trips are free forever.</p>
+        <p class="store">
+          <a class="store-badge" href="https://apps.apple.com/app/id6822019733">
+            <img alt="Download on the App Store" width="150" height="50" loading="lazy" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83">
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <div class="page-tail">
+      <nav class="more-apps" aria-label="More from APE Studios">
+        <h2 class="more-title">More from APE Studios</h2>
+        <div class="more-grid">
+          <a class="more-card" href="/bob/">
+            <strong>Bob: Cynical AI Travel Guide</strong>
+            <span>A map, a button, and a narrator who’s already over your destination.</span>
+          </a>
+          <a class="more-card" href="/baby-bump/">
+            <strong>Bump: Pregnancy Photo Album</strong>
+            <span>One photo a day, for the whole pregnancy.</span>
+          </a>
+          <a class="more-card" href="/pickleball/">
+            <strong>Pickleball Score Watch</strong>
+            <span>Score on your wrist. Phone in the bag.</span>
+          </a>
+          <a class="more-card" href="/smart-ass/">
+            <strong>Smart Ass: Music Trivia</strong>
+            <span>The road trip quiz that talks back.</span>
+          </a>
         </div>
-        <div>
-          <h2>Questions</h2>
-          <h3>How do I calibrate the inclinometer?</h3>
-          <p>Mount your phone at any angle and tap Set level once. From then on the gauges read your vehicle, not your phone.</p>
-          <h3>Does it work offline?</h3>
-          <p>Yes. The gauges and the trip recorder need no signal at all.</p>
-          <h3>Which vehicles does it work with?</h3>
-          <p>Any SUV, truck or 4x4.</p>
-          <h3>Is Offroad Gauges free?</h3>
-          <p>Every gauge is free, and three saved trips are free forever. Offroad Gauges Pro keeps every drive.</p>
-        </div>
-      </section>
+      </nav>
+      <footer class="app-foot">
+        <nav class="legal" aria-label="Offroad Gauges">
+          <a href="privacy/">Privacy</a>
+          <a href="terms/">Terms</a>
+        </nav>
+        <p class="credits">Trail data © OpenStreetMap contributors (ODbL). Victoria trails: State of Victoria (DEECA), CC BY 4.0. Seasons: USDA Forest Service MVUM and BLM.</p>
+        <p class="contact"><a href="mailto:support@apestudios.app">support@apestudios.app</a> <a href="/privacy/">Website privacy</a> <span>© 2026 APE Studios</span></p>
+      </footer>
     </div>
   </div>
-  <div class="page-tail">
-    <nav class="more-apps" aria-label="More from APE Studios">
-      <h2 class="more-title">More from APE Studios</h2>
-      <div class="more-grid">
-        <a class="more-card" href="/bob/">
-          <strong>Bob: Cynical AI Travel Guide</strong>
-          <span>A map, a button, and a narrator who’s already over your destination.</span>
-        </a>
-        <a class="more-card" href="/baby-bump/">
-          <strong>Bump: Pregnancy Photo Album</strong>
-          <span>One photo a day, for the whole pregnancy.</span>
-        </a>
-        <a class="more-card" href="/pickleball/">
-          <strong>Pickleball Score Watch</strong>
-          <span>Score on your wrist. Phone in the bag.</span>
-        </a>
-        <a class="more-card" href="/smart-ass/">
-          <strong>Smart Ass: Music Trivia</strong>
-          <span>The road trip quiz that talks back.</span>
-        </a>
-      </div>
-    </nav>
-    <footer class="app-foot">
-      <nav class="legal" aria-label="Offroad Gauges">
-        <a href="privacy/">Privacy</a>
-        <a href="terms/">Terms</a>
-      </nav>
-      <p class="contact"><a href="mailto:support@apestudios.app">support@apestudios.app</a> <a href="/privacy/">Website privacy</a> <span>© 2026 APE Studios</span></p>
-    </footer>
-  </div>
+
+</main>
 </body>
 </html>
