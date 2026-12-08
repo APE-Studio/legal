@@ -47,7 +47,7 @@
           }
         }
       }
-      if (after && after.getBoundingClientRect().top < mid) week = 30;
+      if (after && after.getBoundingClientRect().top < mid) week = 29;
       if (week !== last) {
         last = week;
         num.textContent = week;
