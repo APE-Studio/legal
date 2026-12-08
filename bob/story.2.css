@@ -96,6 +96,8 @@ a:focus-visible, summary:focus-visible {
   width: min(100%, 1240px);
   margin: 0 auto;
   padding: clamp(40px, 7vw, 90px) var(--gutter);
+  /* The postmark strikes in from 1.6x; never let that widen a phone's page. */
+  overflow-x: clip;
 }
 .back {
   position: relative;
