@@ -2,18 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pott: Team Kitty & Fines for Sports Teams</title>
-<meta name="description" content="Pott is the team kitty for amateur sports teams: the treasurer books fines, dues and expenses, and every player sees their own balance through a link. Pott never touches the money. On the App Store for iPhone.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pott: Team Kitty &amp; Fines for Sports Teams</title>
+<meta name="description" content="Pott is the team kitty for amateur sports teams: the treasurer books fines, dues and expenses in two taps, and every player sees their own balance through one link. Pott never touches the money. On the App Store for iPhone.">
 <link rel="canonical" href="https://apestudios.app/pott/app/">
 <meta name="apple-itunes-app" content="app-id=6839668207">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="APE Studios">
-<meta property="og:title" content="Pott: Team Kitty & Fines for Sports Teams">
-<meta property="og:description" content="The team kitty, without the spreadsheet. On the App Store for iPhone.">
+<meta property="og:title" content="Pott: Team Kitty &amp; Fines for Sports Teams">
+<meta property="og:description" content="Fines go in the kitty. Pott keeps the books. Every player sees their own balance through one link. On the App Store for iPhone.">
 <meta property="og:url" content="https://apestudios.app/pott/app/">
-<meta property="og:image" content="https://apestudios.app/assets/pott/hero.jpg">
-<meta property="og:image:alt" content="Pott team kitty on an iPhone">
+<meta property="og:image" content="https://apestudios.app/assets/og/pott-1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An amateur football dressing room before kick-off, red shirts on the hooks">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -22,7 +24,7 @@
   "name": "Pott",
   "description": "The team kitty for amateur sports teams: fines, dues and expenses, and a link where every player sees their own balance.",
   "url": "https://apestudios.app/pott/app/",
-  "image": "https://apestudios.app/assets/pott/hero.jpg",
+  "image": "https://apestudios.app/assets/og/pott-1.jpg",
   "operatingSystem": "iOS",
   "applicationCategory": "SportsApplication",
   "installUrl": "https://apps.apple.com/app/id6839668207",
@@ -31,92 +33,243 @@
 }
 </script>
 <meta name="theme-color" content="#000000">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/studio/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/ape.17.css">
-<link rel="stylesheet" href="/themes/pott.css">
+<link rel="preload" as="image" href="/assets/pott/story-dressing-wide.webp" media="(min-width: 820px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/pott/story-dressing.webp" media="(max-width: 819.98px)" fetchpriority="high">
+<link rel="stylesheet" href="/pott/app/story.1.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="/pott/app/story.1.js" defer></script>
 <script src="/visits.1.js" defer></script>
 </head>
-<body class="theme-pott page">
-  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
-  <div class="landing-stage">
-    <div class="page-chrome">
-      <a class="studio-link" href="/">← APE Studios</a>
-      <div class="app-hero">
-        <div class="app-copy">
-          <span class="app-chip is-live">iPhone · On the App Store</span>
-          <h1>Pott: Team Kitty &amp; Fines</h1>
-          <p class="lede">The team kitty, without the spreadsheet. The treasurer books a fine in two taps, and every player sees their own balance through a link.</p>
-          <ul class="points">
-            <li>Your team’s own fines list, ready in one tap</li>
-            <li>Players need no app and no account</li>
-            <li>Pott never touches the money</li>
-          </ul>
-          <p class="badges">
-            <a href="https://apps.apple.com/app/id6839668207">
-              <img alt="Download on the App Store" width="120" height="40" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83">
-            </a>
-          </p>
-        </div>
-        <div class="app-visual">
-          <div class="phone">
-            <img src="/assets/pott/hero.jpg" width="414" height="900" alt="Pott home screen with the team kitty" fetchpriority="high">
-          </div>
-        </div>
+<body class="pt">
+
+<header class="pt-bar">
+  <a class="pt-brand" href="/pott/app/" aria-label="Pott">
+    <img src="/assets/pott/icon-160.webp" width="40" height="40" alt="">
+    <span>Pott</span>
+  </a>
+  <a class="pt-studio" href="/">APE Studios</a>
+</header>
+
+<!-- The kitty, as the app's Home shows it. story.1.js keeps it in step with the chapter on screen. -->
+<aside class="kitty" aria-hidden="true">
+  <p class="kitty-team">Zaterdag 4</p>
+  <div class="kitty-figs">
+    <p><span class="kitty-label">In the kitty</span><span class="kitty-num" data-k="pot">€326.50</span></p>
+    <p class="kitty-open"><span class="kitty-label">Still open</span><span class="kitty-num" data-k="open">€59.00</span></p>
+  </div>
+  <p class="kitty-line"><span data-k="line">Before kick-off</span> <span class="kitty-delta" data-k="delta"></span></p>
+</aside>
+
+<main>
+
+  <!-- Saturday, before kick-off -->
+  <section class="hero" id="kickoff" aria-labelledby="hero-title" data-pot="32650" data-open="5900" data-line="Before kick-off">
+    <picture class="hero-photo">
+      <source media="(min-width: 820px)" srcset="/assets/pott/story-dressing-wide-1024.webp 1024w, /assets/pott/story-dressing-wide.webp 1536w" sizes="100vw">
+      <img src="/assets/pott/story-dressing.webp" srcset="/assets/pott/story-dressing-540.webp 540w, /assets/pott/story-dressing.webp 864w" sizes="100vw" width="864" height="1536" alt="An empty amateur football dressing room before kick-off: red shirts on the hooks, bags and boots on the bench" fetchpriority="high">
+    </picture>
+    <div class="hero-copy">
+      <p class="clock"><span>Saturday</span> <time>13:45</time></p>
+      <h1 id="hero-title">Fines go in the kitty. Pott keeps the books.</h1>
+      <p class="hero-sub">Pott is the team kitty for amateur sports teams. The treasurer books fines, dues and expenses in two taps, and every player sees their own balance through one link. Pott never touches the money.</p>
+      <p class="store">
+        <a class="store-badge" href="https://apps.apple.com/app/id6839668207" target="_blank" rel="noopener">
+          <img alt="Download on the App Store" width="150" height="50" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83">
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- The match -->
+  <section class="ch" id="booked" aria-labelledby="booked-title" data-pot="32650" data-open="6900" data-line="Yellow card × 2" data-delta="+€10.00">
+    <div class="ch-photo">
+      <img src="/assets/pott/story-yellow.webp" srcset="/assets/pott/story-yellow-540.webp 540w, /assets/pott/story-yellow.webp 864w" sizes="(min-width: 820px) 50vw, 100vw" width="864" height="1536" loading="lazy" decoding="async" alt="A referee, seen from behind on a muddy pitch, holds up a yellow card to players in red">
+    </div>
+    <div class="ch-body">
+      <article class="beat">
+        <p class="clock"><span>Saturday</span> <time>16:04</time></p>
+        <h2 id="booked-title">Two yellow cards. Two taps.</h2>
+        <p>Daan and Sem both got booked in the second half. Back in the dressing room, Mark opens Pott, taps the two of them and taps Yellow card. That’s €10 in the books, and Undo is right there if he picked the wrong name.</p>
+        <p class="aside">Sem’s phone went off in the team talk at 13:55. That one is already in.</p>
+        <figure class="phone">
+          <img src="/assets/pott/shot-fine-1.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Pott’s fine sheet: Daan and Sem picked, the team’s fines list below with Yellow card at €5.00">
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- Third half -->
+  <section class="ch ch-flip" id="crate" aria-labelledby="crate-title" data-pot="30800" data-open="7150" data-line="Crate of beer" data-delta="−€18.50">
+    <div class="ch-photo">
+      <img src="/assets/pott/story-kantine.webp" srcset="/assets/pott/story-kantine-540.webp 540w, /assets/pott/story-kantine.webp 864w" sizes="(min-width: 820px) 50vw, 100vw" width="864" height="1536" loading="lazy" decoding="async" alt="The clubhouse bar after the match: a crate of beer and plastic cups on a wooden table, the floodlit pitch outside">
+    </div>
+    <div class="ch-body">
+      <article class="beat">
+        <p class="clock"><span>Saturday</span> <time>18:40</time></p>
+        <h2 id="crate-title">The kitty buys the crate.</h2>
+        <p>Third half in the clubhouse. Mark books the crate of beer as an expense, €18.50 out of the kitty, and Thijs’s spilled drink as a fine. Home shows what the kitty holds, what is still open and who has to pay.</p>
+        <figure class="phone">
+          <img src="/assets/pott/shot-home-1.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Pott’s Home for Zaterdag 4: €308.00 in the kitty, €71.50 still open, Luuk, Daan and Sem still to pay">
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- Sunday morning -->
+  <section class="ch" id="link" aria-labelledby="link-title" data-pot="30800" data-open="7150" data-line="Luuk says he paid" data-delta="€20.50">
+    <div class="ch-photo">
+      <img src="/assets/pott/story-sunday.webp" srcset="/assets/pott/story-sunday-540.webp 540w, /assets/pott/story-sunday.webp 864w" sizes="(min-width: 820px) 50vw, 100vw" width="864" height="1536" loading="lazy" decoding="async" alt="Sunday morning: coffee and a phone on the kitchen table, muddy football boots drying on a newspaper by the door">
+    </div>
+    <div class="ch-body">
+      <article class="beat">
+        <p class="clock"><span>Sunday</span> <time>10:12</time></p>
+        <h2 id="link-title">Luuk checks what he owes. No app needed.</h2>
+        <p>Luuk opens the team link in his browser and taps his name. He sees €20.50 open, the fines behind it, what is in the kitty and where the money went. He pays Mark by Tikkie, the way the team always has, and taps I’ve paid.</p>
+        <p class="aside">Pott never touches the money. No payment buttons, no bank details.</p>
+        <figure class="phone">
+          <img src="/assets/pott/shot-web-1.webp" width="600" height="1304" loading="lazy" decoding="async" alt="The team page in the browser: Hi Luuk, you still owe €20.50, with an I’ve paid button and his fines below">
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <div class="night">
+    <!-- Tuesday training -->
+    <section class="ch ch-flip" id="settled" aria-labelledby="settled-title" data-pot="32850" data-open="5100" data-line="Luuk, by Tikkie" data-delta="+€20.50">
+      <div class="ch-photo">
+        <img src="/assets/pott/story-training.webp" srcset="/assets/pott/story-training-540.webp 540w, /assets/pott/story-training.webp 864w" sizes="(min-width: 820px) 50vw, 100vw" width="864" height="1536" loading="lazy" decoding="async" alt="Tuesday training under floodlights in the mist, cones on the pitch and a bag of balls in front">
       </div>
-      <section class="app-more" aria-label="About Pott">
-        <div>
-          <h2>What Pott does</h2>
-          <p>Pott is a ledger for the team kitty of an amateur sports team. The treasurer keeps the team’s fines list, books fines, dues and expenses, and marks payments when they come in.</p>
-          <p>Each player opens the team’s link, picks their name and sees what they owe, what the pot holds and where the money went. Players who want the app can join with the link, a QR code or the team code.</p>
-          <p>At the end of the season Pott names the fine king and makes a card to share with the team.</p>
+      <div class="ch-body">
+        <article class="beat">
+          <p class="clock"><span>Tuesday</span> <time>20:15</time></p>
+          <h2 id="settled-title">Paid up? One tap.</h2>
+          <p>After training Mark sees Luuk’s message, checks the Tikkie came in and marks €20.50 as paid. Pott shows which fines it clears, oldest first. Luuk is settled, and the kitty is back up.</p>
+          <figure class="phone">
+            <img src="/assets/pott/shot-paid-1.webp" width="600" height="1304" loading="lazy" decoding="async" alt="What was paid? €20.50 as Luuk reported, and the five fines it clears">
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="rest" id="more" aria-labelledby="rest-title">
+      <h2 id="rest-title">Also in the kit bag</h2>
+      <ul class="rest-grid">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg>
+          <h3>Your own fines list</h3>
+          <p>Start from a ready-made list of popular fines and change any amount. A new amount counts from then on.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h17v11h-17z"/><path d="M3.5 11h17M7 15h4"/></svg>
+          <h3>Dues and expenses</h3>
+          <p>The season’s dues, new balls, the end-of-season party. Everyone sees where the money went.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 1.5-9 4.5 4 2-6 2 6 4.5-4 1.5 9z"/><path d="M4 20h16"/></svg>
+          <h3>The Fine King</h3>
+          <p>The Season tab ranks who was fined most and makes a season card for the group chat.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5a14 14 0 0 1 19 0M5.5 13a9.5 9.5 0 0 1 13 0M8.8 16.4a4.5 4.5 0 0 1 6.4 0"/><path d="m4 4 16 16"/></svg>
+          <h3>No signal at the ground</h3>
+          <p>Bookings wait on your phone and sync when you’re back online.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5z"/></svg>
+          <h3>Players can join the app</h3>
+          <p>With the link, a QR code or the team code. They pick their name; nobody makes an account.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M7 7.5h10M7 16.5h6"/><path d="M4 4h16v16H4z"/></svg>
+          <h3>Nothing quietly disappears</h3>
+          <p>Cancel a fine and Pott books a reversal. The line stays, struck through, with who cancelled it.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="start" id="start" aria-labelledby="start-title">
+      <h2 id="start-title">How to start</h2>
+      <ol class="steps">
+        <li><h3>Download Pott</h3><p>Free on the App Store for iPhone.</p></li>
+        <li><h3>Set up the team</h3><p>Name, sport and colour, pick your fines and paste the player names.</p></li>
+        <li><h3>Send the link</h3><p>Sign in with Apple and share the team link in the group chat.</p></li>
+      </ol>
+    </section>
+
+    <section class="faq" id="questions" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details>
+        <summary>Does Pott collect the money?</summary>
+        <p>No. Players pay the way the team already does, in cash, by Tikkie or by bank transfer. The treasurer records the payment in Pott.</p>
+      </details>
+      <details>
+        <summary>Do players need the app or an account?</summary>
+        <p>No. Only the treasurer signs in, with Apple. Players open the team link in their browser. Those who want the app join with the link, a QR code or the team code, without an account.</p>
+      </details>
+      <details>
+        <summary>Which sports is it for?</summary>
+        <p>Any amateur team that keeps a kitty. The ready-made list has the popular fines every team gives, and you can add your own.</p>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <p>Free for one team of up to ten players. Anyone after that waits on a waiting list; nobody is deleted. Team Pro lets the whole squad in, paid once a season, with a 14-day free trial.</p>
+      </details>
+      <details>
+        <summary>Where can I get it?</summary>
+        <p>On the <a href="https://apps.apple.com/app/id6839668207" target="_blank" rel="noopener">App Store</a>, for iPhone.</p>
+      </details>
+    </section>
+
+    <section class="close" id="again" aria-labelledby="close-title">
+      <div class="close-photo">
+        <img src="/assets/pott/story-dressing.webp" srcset="/assets/pott/story-dressing-540.webp 540w, /assets/pott/story-dressing.webp 864w" sizes="(min-width: 820px) 60vw, 100vw" width="864" height="1536" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="close-copy">
+        <p class="clock"><span>Saturday</span> <time>13:45</time></p>
+        <h2 id="close-title">Next Saturday, the books are already done.</h2>
+        <p>Set up your team before kick-off. Free for one team of up to ten players.</p>
+        <p class="store">
+          <a class="store-badge" href="https://apps.apple.com/app/id6839668207" target="_blank" rel="noopener">
+            <img alt="Download on the App Store" width="150" height="50" loading="lazy" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83">
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <div class="page-tail">
+      <nav class="more-apps" aria-label="More from APE Studios">
+        <h2 class="more-title">More from APE Studios</h2>
+        <div class="more-grid">
+          <a class="more-card" href="/bob/">
+            <strong>Bob: Cynical AI Travel Guide</strong>
+            <span>A map, a button, and a narrator who’s already over your destination.</span>
+          </a>
+          <a class="more-card" href="/offroad-gauges/">
+            <strong>Offroad Gauges</strong>
+            <span>Know your angle. Keep the drive.</span>
+          </a>
+          <a class="more-card" href="/baby-bump/">
+            <strong>Bump: Pregnancy Photo Album</strong>
+            <span>One photo a day, for the whole pregnancy.</span>
+          </a>
+          <a class="more-card" href="/smart-ass/">
+            <strong>Smart Ass: Music Trivia</strong>
+            <span>The road trip quiz that talks back.</span>
+          </a>
         </div>
-        <div>
-          <h2>Questions</h2>
-          <h3>Does Pott collect the money?</h3>
-          <p>No. Players pay the way the team already does, in cash or by bank transfer. The treasurer records the payment in Pott.</p>
-          <h3>Do players need an account?</h3>
-          <p>No. Only the treasurer signs in, with Apple. Players use the link or join in the app without an account.</p>
-          <h3>What does it cost?</h3>
-          <p>Free for one team of up to ten players. Team Pro removes the player limit for a yearly price per team, with a two-week free trial.</p>
-          <h3>Where can I get it?</h3>
-          <p>On the <a href="https://apps.apple.com/app/id6839668207">App Store</a>, for iPhone.</p>
-        </div>
-      </section>
+      </nav>
+      <footer class="app-foot">
+        <nav class="legal" aria-label="Pott">
+          <a href="/pott/privacy/">Privacy</a>
+          <a href="/pott/terms/">Terms</a>
+          <a href="/pott/support/">Support</a>
+        </nav>
+        <p class="contact"><a href="mailto:support@apestudios.app">support@apestudios.app</a> <a href="/privacy/">Website privacy</a> <span>© 2026 APE Studios</span></p>
+      </footer>
     </div>
   </div>
-  <div class="page-tail">
-    <nav class="more-apps" aria-label="More from APE Studios">
-      <h2 class="more-title">More from APE Studios</h2>
-      <div class="more-grid">
-        <a class="more-card" href="/bob/">
-          <strong>Bob: Cynical AI Travel Guide</strong>
-          <span>A map, a button, and a narrator who’s already over your destination.</span>
-        </a>
-        <a class="more-card" href="/offroad-gauges/">
-          <strong>Offroad Gauges</strong>
-          <span>Know your angle. Keep the drive.</span>
-        </a>
-        <a class="more-card" href="/baby-bump/">
-          <strong>Bump: Pregnancy Photo Album</strong>
-          <span>One photo a day, for the whole pregnancy.</span>
-        </a>
-        <a class="more-card" href="/smart-ass/">
-          <strong>Smart Ass: Music Trivia</strong>
-          <span>The road trip quiz that talks back.</span>
-        </a>
-      </div>
-    </nav>
-    <footer class="app-foot">
-      <nav class="legal" aria-label="Pott">
-        <a href="/pott/privacy/">Privacy</a>
-        <a href="/pott/terms/">Terms</a>
-        <a href="/pott/support/">Support</a>
-      </nav>
-      <p class="contact"><a href="mailto:support@apestudios.app">support@apestudios.app</a> <a href="/privacy/">Website privacy</a> <span>© 2026 APE Studios</span></p>
-    </footer>
-  </div>
+
+</main>
 </body>
 </html>
