@@ -1,0 +1,63 @@
+body.theme-pickleball {
+  --bg: #000000;
+  --surface: #1C1C1E;
+  --lime: #D4F00F;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.55);
+  --page-bg: var(--bg);
+  background:
+    linear-gradient(90deg, var(--lime) 0 10px, transparent 10px),
+    radial-gradient(ellipse 65% 55% at 100% 0%, rgba(212, 240, 15, 0.22), transparent 52%),
+    radial-gradient(ellipse 40% 35% at 20% 100%, rgba(212, 240, 15, 0.08), transparent 50%),
+    var(--bg);
+  color: var(--text);
+  font-family: Outfit, system-ui, sans-serif;
+}
+
+.theme-pickleball .landing-stage::before {
+  content: "9-4-2";
+  position: absolute;
+  right: 3%;
+  bottom: 6%;
+  font-weight: 900;
+  font-size: clamp(4rem, 16vw, 11rem);
+  line-height: 0.85;
+  color: var(--lime);
+  opacity: 0.14;
+  letter-spacing: -0.06em;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.theme-pickleball .app-copy h1 {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.theme-pickleball .studio-link { color: var(--lime); }
+
+.theme-pickleball .lede { color: var(--muted); }
+
+.theme-pickleball .frame-art {
+  border-radius: 20px;
+  border: 2px solid var(--lime);
+  box-shadow: 0 0 0 10px rgba(212, 240, 15, 0.12);
+  background: var(--surface);
+}
+
+.theme-pickleball .progress-bar { background: var(--lime); }
+
+.theme-pickleball .points li::before {
+  background: var(--lime);
+  opacity: 1;
+}
+
+.theme-pickleball .legal a,
+.theme-pickleball .contact a {
+  color: var(--lime);
+}
+
+.theme-pickleball a:focus-visible,
+.theme-pickleball .btn:focus-visible {
+  outline-color: var(--lime);
+}

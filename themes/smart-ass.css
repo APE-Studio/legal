@@ -1,0 +1,68 @@
+body.theme-smart-ass {
+  --bg: #1B1512;
+  --surface: #2A211C;
+  --text: #F6EDE4;
+  --muted: #B9A898;
+  --accent: #FF8A4C;
+  --line: #3A2E27;
+  --page-bg: var(--bg);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 138, 76, 0.2), transparent 36%),
+    radial-gradient(circle at 80% 90%, rgba(255, 138, 76, 0.08), transparent 40%),
+    repeating-radial-gradient(
+      circle at 88% 70%,
+      transparent 0 10px,
+      rgba(255, 255, 255, 0.015) 10px 11px
+    ),
+    var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.theme-smart-ass .landing-stage::before {
+  content: "";
+  position: absolute;
+  width: min(46vw, 340px);
+  height: min(46vw, 340px);
+  right: -6%;
+  top: 18%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #2A1F1A 0 18%, transparent 19%),
+    repeating-radial-gradient(circle at 50% 50%, #140F0D 0 6px, #2A1F1A 6px 12px);
+  box-shadow: 0 0 0 3px rgba(255, 138, 76, 0.28);
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.theme-smart-ass .app-copy h1 {
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+}
+
+.theme-smart-ass .studio-link { color: var(--accent); }
+
+.theme-smart-ass .lede { color: var(--muted); }
+
+.theme-smart-ass .phone {
+  background: #140F0D;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.58);
+  border: 1px solid var(--line);
+}
+
+.theme-smart-ass .progress-bar { background: var(--accent); }
+
+.theme-smart-ass .points li::before {
+  background: var(--accent);
+  opacity: 1;
+}
+
+.theme-smart-ass .legal a:hover,
+.theme-smart-ass .contact a:hover {
+  color: var(--accent);
+}
+
+.theme-smart-ass a:focus-visible {
+  outline-color: var(--accent);
+}

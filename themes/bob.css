@@ -1,0 +1,83 @@
+body.theme-bob {
+  --ink: #23201C;
+  --paper: #F4E9D5;
+  --muted: #5C574C;
+  --red: #C6432F;
+  --teal: #1E7A78;
+  --mustard: #E9A93C;
+  --page-bg: var(--paper);
+  background:
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(30, 122, 120, 0.18), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(233, 169, 60, 0.22), transparent 50%),
+    linear-gradient(180deg, #F7F0E0 0%, var(--paper) 40%, #EFE4CF 100%);
+  color: var(--ink);
+  font-family: Archivo, system-ui, sans-serif;
+}
+
+.theme-bob .landing-stage::before {
+  content: "BOB WAS HERE";
+  position: absolute;
+  right: 0;
+  top: 14%;
+  max-width: 55%;
+  overflow: hidden;
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: clamp(2.5rem, 10vw, 7rem);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  opacity: 0.07;
+  transform: rotate(-8deg);
+  transform-origin: right center;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 0;
+}
+
+.theme-bob .app-copy h1 {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.theme-bob .studio-link { color: var(--teal); }
+
+.theme-bob .lede { color: var(--muted); }
+
+.theme-bob .frame-art {
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 10px 10px 0 var(--mustard);
+}
+
+.theme-bob .cta-app {
+  background: var(--red);
+  color: #F4E9D5;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  font-family: Archivo, system-ui, sans-serif;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: translate 150ms ease, box-shadow 150ms ease;
+}
+
+.theme-bob .cta-app:hover {
+  translate: 1px 1px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.theme-bob .progress-bar { background: var(--red); }
+
+.theme-bob .points li::before {
+  background: var(--red);
+  opacity: 1;
+}
+
+.theme-bob .legal a:hover,
+.theme-bob .contact a:hover {
+  color: var(--red);
+}
+
+.theme-bob a:focus-visible,
+.theme-bob .cta-app:focus-visible {
+  outline-color: var(--teal);
+}

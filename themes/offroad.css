@@ -1,0 +1,66 @@
+body.theme-offroad {
+  --ground: #F5EFDF;
+  --ink: #2B2A24;
+  --forest: #2E4034;
+  --amber: #C97D00;
+  --muted: #6F6A5C;
+  --page-bg: var(--ground);
+  background:
+    linear-gradient(180deg, #2E4034 0 88px, transparent 88px),
+    radial-gradient(ellipse 80% 45% at 90% 28%, rgba(201, 125, 0, 0.18), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(46, 64, 52, 0.12), transparent 50%),
+    var(--ground);
+  color: var(--ink);
+  font-family: Figtree, system-ui, sans-serif;
+}
+
+.theme-offroad .landing-stage::before {
+  content: "";
+  position: absolute;
+  inset: 88px 0 auto 0;
+  height: 220px;
+  background:
+    repeating-linear-gradient(
+      -18deg,
+      transparent,
+      transparent 11px,
+      rgba(46, 64, 52, 0.055) 11px,
+      rgba(46, 64, 52, 0.055) 12px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.theme-offroad .studio-link {
+  color: #F5EFDF;
+  opacity: 1;
+}
+
+.theme-offroad .app-copy h1 {
+  font-family: Caprasimo, Georgia, serif;
+  font-weight: 400;
+  color: var(--forest);
+}
+
+.theme-offroad .lede { color: var(--muted); }
+
+.theme-offroad .phone {
+  background: var(--forest);
+  box-shadow: 0 28px 56px rgba(46, 64, 52, 0.32);
+}
+
+.theme-offroad .progress-bar { background: var(--amber); }
+
+.theme-offroad .points li::before {
+  background: var(--amber);
+  opacity: 1;
+}
+
+.theme-offroad .legal a:hover,
+.theme-offroad .contact a:hover {
+  color: var(--amber);
+}
+
+.theme-offroad a:focus-visible {
+  outline-color: var(--amber);
+}
