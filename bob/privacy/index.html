@@ -39,7 +39,7 @@
   <p>Bob: Cynical AI Travel Guide — APE Studios</p>
 </div></header>
 <main>
-<p><strong>Effective date:</strong> 3 December 2026
+<p><strong>Effective date:</strong> 8 December 2026
 <strong>Developer:</strong> APE Studios
 <strong>Contact:</strong> <a href="mailto:support@apestudios.app">support@apestudios.app</a>
 <strong>Published at:</strong> https://apestudios.app/bob/privacy/</p>
@@ -52,9 +52,9 @@ stop — and it is never stored as any kind of history.</strong> Signing in
 is optional — as a guest we hold nothing about you at all. If you sign in
 with Apple, we get your email address and, once, your name — and nothing
 else. The app also records, under a random ID that is not linked to you or
-to your account, that you opened it, how far through the intro you got, and
-that you saw the subscription screen, so we can see what to improve — see
-How the app is used below. There are no ads, no trackers, and no data
+to your account, which screens you open and which buttons you press, and
+when the app crashes or freezes, so we can see what to improve and fix what
+breaks — see How the app is used below. There are no ads, no trackers, and no data
 brokers anywhere in this app.</p>
 
 <div class="callout" id="delete">
@@ -137,17 +137,35 @@ users alike. Each record holds:</p>
 <ul>
 <li><strong>What happened</strong>: that the app was opened (and whether it
   started fresh), that it went to the background and how many seconds the
-  visit lasted, which step of the intro you reached, that the home screen was
-  shown, that the subscription screen was opened and from where in the
-  app, and that the app asked Apple to show its rating window.</li>
+  visit lasted, and which screens you opened (the map, the intro steps,
+  settings, the subscription screen and so on).</li>
+<li><strong>What you pressed</strong>: that you opened a place, event or
+  venue card, played or stopped a story (and whether it was a pre-recorded
+  one), started, skipped or ended a walk or a Cynic Road loop (with the number
+  of stops or minutes), switched map layers, centred the map on yourself, picked one of Bob's guide cities
+  (which of them), added or removed a passport country, answered the location
+  question (allowed or not), signed in, continued as a guest, signed out, or
+  started or cancelled deleting your account. On the subscription screen: that
+  it was opened and from where, which plan you chose, and whether the purchase
+  or restore succeeded, was cancelled or failed (with Apple's short error
+  code). And that the app asked Apple to show its rating window.</li>
+<li><strong>Crashes, freezes and errors</strong>: if the app crashes or
+  freezes, iOS gives the app a report on its next launch, and the app sends a
+  short summary of it: the kind of crash and where in the app's own code it
+  happened. If something you asked for fails, such as loading the
+  subscription offer, the app records where it failed and a short kind of
+  error. These never contain an error message, your data or what was on the
+  screen.</li>
 <li><strong>Technical context</strong>: the app version and build, whether it
   is an App Store or a test build, the iOS version, the iPhone model, the
   time, and two random IDs the app makes itself: one for this install of the
   app and one for each time you open it.</li>
 </ul>
-<p>These records <strong>never contain your location, a place you looked at,
-a place name, a search, your name, your email, your account ID or anything
-you type</strong>. The random install ID is not linked to your account or to
+<p>These records <strong>never contain your location, coordinates, a place or
+venue you looked at, a search, your name, your email, your account ID or
+anything you type</strong>. The one place-related value is which of Bob's
+guide cities you picked from the city list, which says nothing about where
+you are. The random install ID is not linked to your account or to
 any other ID (not to RevenueCat's ID either), and it changes if you delete
 and reinstall the app. Like any request on the internet, sending them shows
 our server your IP address; we do not store it with the records.</p>
@@ -213,11 +231,14 @@ load the subscription offer.</p>
 
 <h2>What we deliberately do not collect</h2>
 <ul>
-<li><strong>No location history.</strong> Nothing you look at, tap, or listen to is stored
-  against you or anyone.</li>
+<li><strong>No location history.</strong> Where you are and which places you
+  look at or listen to are never stored. The app events above record that you
+  opened a card or played a story, not which one, and they are not linked to
+  you or your account.</li>
 <li><strong>No tracking.</strong> The app contains no third-party analytics SDK, no
-  advertising ID collection, no ads, and no crash-reporting service. The only
-  usage records are our own app events, described above.</li>
+  advertising ID collection, no ads, and no third-party crash-reporting
+  service. Crash and freeze reports come from iOS itself and go only into our
+  own app events, described above.</li>
 <li><strong>No microphone, camera, contacts, or photos.</strong> Bob talks; it does not
   listen.</li>
 </ul>
