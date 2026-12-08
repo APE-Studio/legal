@@ -108,6 +108,30 @@ a:focus-visible, summary:focus-visible {
   opacity: .85;
 }
 .court .ball { fill: var(--lime); stroke: var(--black); stroke-width: 2.5; }
+/* The four players, seen from above, and the ball's shadow and bounce mark. */
+.court .player { fill: #0A0F14; stroke: var(--line); stroke-width: 2.2; }
+.court .ball-shadow { fill: #000; opacity: .35; }
+.court .bounce-ring { fill: none; stroke: var(--line); stroke-width: 2; opacity: 0; }
+.court-panel.is-rally .serve-path { display: none; }
+
+/* What the last tapped rally did: point, second server, side-out. */
+.call-note {
+  min-height: 1.6em;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--black);
+  font-weight: 800;
+  font-size: .9rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .3s var(--ease);
+}
+.call-note:empty { visibility: hidden; }
+.call-note.is-on { opacity: 1; }
+.tap-hint { display: none; }
+.pb-motion .tap-hint { display: block; margin-top: 14px; color: var(--muted); font-size: .95rem; }
+.pb-motion .court-panel { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 /* The call sits on the net, like it does on the watch. */
 .call {
@@ -416,8 +440,8 @@ a:focus-visible, summary:focus-visible {
     pointer-events: none;
   }
   /* The court takes the top of the screen; each chapter's card rises over its lower part. */
-  .court { height: 54%; top: 5%; }
-  .call { top: 32%; }
+  .court { height: 48%; top: 2.5%; }
+  .call { top: 26.5%; }
   .call-num { font-size: clamp(2rem, 11vw, 3rem); }
   .step {
     grid-column: 1;
@@ -426,7 +450,10 @@ a:focus-visible, summary:focus-visible {
     max-width: none;
     justify-content: flex-end;
     padding: 62svh 12px 8svh;
+    /* The court shows through above each card, and takes the taps there. */
+    pointer-events: none;
   }
+  .card { pointer-events: auto; }
   .hero { padding-top: 50svh; }
   .hero h1 { font-size: clamp(2.6rem, 13vw, 3.4rem); }
   .hero-promise { font-size: 1.15rem; margin-top: 14px; }
@@ -466,11 +493,9 @@ a:focus-visible, summary:focus-visible {
   .js .hero > :nth-child(5) { animation-delay: .42s; }
   .js .court .ball { animation: toss 1.4s var(--ease) .2s both; }
 
-  .pb-motion .court .ball { transition: cx .45s var(--ease), cy .45s var(--ease); }
-  .pb-motion .court .serve-path { transition: d .45s var(--ease); }
   .pb-motion .call-num.is-tick { animation: tick .32s var(--ease); }
 
-  /* Screens arrive as their chapter does (story.2.js adds .is-in). */
+  /* Screens arrive as their chapter does (story.3.js adds .is-in). */
   .pb-motion .watch, .pb-motion .lock, .pb-motion .phone {
     opacity: 0;
     transform: translate3d(0, 60px, 0) rotate(-3deg);

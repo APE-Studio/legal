@@ -34,9 +34,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/studio/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/pickleball/story.2.css">
+<link rel="stylesheet" href="/pickleball/story.3.css">
 <script>document.documentElement.classList.add("js");</script>
-<script src="/pickleball/story.2.js" defer></script>
+<script src="/pickleball/story.3.js" defer></script>
 <script src="/visits.1.js" defer></script>
 </head>
 <body class="pb">
@@ -78,7 +78,18 @@
         <line class="net" x1="-14" y1="220" x2="214" y2="220"/>
         <text class="side-label" x="100" y="40">Priya &amp; Marcus</text>
         <text class="side-label on-lime" x="100" y="412">You &amp; Maya</text>
-        <path class="serve-path" d="M150 452 L50 220"/>
+        <path class="serve-path" d="M150 452 L50 75"/>
+        <!-- Four players, placed for the first serve at 0-0-2: Maya and you on the
+             baseline, Priya receiving crosscourt, Marcus up at the kitchen line.
+             story.3.js moves them through each rally. -->
+        <g class="players">
+          <circle class="player" data-key="us150" cx="150" cy="464" r="9"/>
+          <circle class="player" data-key="us50" cx="50" cy="464" r="9"/>
+          <circle class="player" data-key="them50" cx="50" cy="-24" r="9"/>
+          <circle class="player" data-key="them150" cx="150" cy="138" r="9"/>
+        </g>
+        <circle class="bounce-ring" cx="0" cy="0" r="4"/>
+        <ellipse class="ball-shadow" cx="150" cy="452" rx="6" ry="3.2"/>
         <circle class="ball" cx="150" cy="452" r="8"/>
       </g>
       <rect x="0" y="0" width="300" height="560" fill="url(#flood)" pointer-events="none"/>
@@ -87,6 +98,7 @@
     <div class="call">
       <p class="call-num"><span class="call-text">0-0-2</span></p>
       <p class="call-who"><span class="call-side">You &amp; Maya serve</span> <span class="call-clock">0:00</span></p>
+      <p class="call-note"></p>
     </div>
   </div>
 
@@ -98,6 +110,7 @@
       <p class="hero-promise">The score, the server and the call, on your wrist. Your phone stays in the bag.</p>
       <p class="hero-sub">Pickleball Score Watch is a score keeper for Apple Watch, with a light iPhone app for your history and stats. This is one game with it: you and Maya against Priya and Marcus, doubles to 11.</p>
       <p class="soon">Coming soon to Apple Watch and iPhone</p>
+      <p class="tap-hint">Tap the court to play the next rally.</p>
     </div>
   </section>
 
