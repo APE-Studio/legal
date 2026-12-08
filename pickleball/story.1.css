@@ -1,0 +1,488 @@
+/* Pickleball Score Watch: one doubles game, 0-0-2 to 11-7 (APE-Studio/ape-brain#126).
+ * Standalone: this page loads no other stylesheet. Change it? Copy to
+ * story.N+1.css and point index.html at the new name (Cloudflare caches). */
+
+:root {
+  --black: #000;
+  --surface: #1C1C1E;
+  --lime: #D4F00F;
+  --court: #1F4A66;
+  --surround: #2C5A47;
+  --line: #EEF2E6;
+  --text: #fff;
+  --muted: rgba(255, 255, 255, .64);
+  --font: Outfit, system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --gutter: clamp(22px, 5vw, 72px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--font);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+a:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Top bar ---------- */
+.pb-bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(14px, env(safe-area-inset-top)) var(--gutter) 0;
+}
+.pb-brand, .pb-studio {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.pb-brand::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.pb-studio { font-weight: 500; color: var(--muted); text-underline-offset: 4px; }
+.pb-studio:hover { color: var(--text); text-decoration: underline; }
+
+/* ---------- The game: sticky court + chapters ---------- */
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.court-panel {
+  grid-column: 1;
+  grid-row: 1 / span 6;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  background: var(--surround);
+}
+.court { position: absolute; inset: 0; width: 100%; height: 100%; }
+.court .surround { fill: var(--surround); }
+.court .surface { fill: var(--court); }
+.court .half { fill: var(--lime); opacity: 0; transition: opacity .35s var(--ease); }
+.court .half.is-serving { opacity: .9; }
+.court .lines rect, .court .lines line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2.4;
+}
+.court .net { stroke: var(--black); stroke-width: 5; stroke-linecap: round; }
+.court .side-label {
+  font: 700 11px var(--font);
+  fill: var(--line);
+  text-anchor: middle;
+  opacity: .8;
+  transition: fill .35s var(--ease);
+}
+.court .side-label.on-lime { fill: var(--black); }
+.court .serve-path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+  opacity: .85;
+}
+.court .ball { fill: var(--lime); stroke: var(--black); stroke-width: 2.5; }
+
+/* The call sits on the net, like it does on the watch. */
+.call {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+.call-num {
+  padding: .1em .55em .16em;
+  border-radius: 999px;
+  background: var(--black);
+  border: 3px solid var(--lime);
+  color: var(--lime);
+  font: 900 clamp(2.4rem, 5vw, 4.4rem)/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .7);
+}
+.call-who {
+  display: flex;
+  gap: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .72);
+  font-weight: 700;
+  font-size: .92rem;
+  white-space: nowrap;
+}
+.call-clock { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Chapters */
+.step {
+  grid-column: 2;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 18vh var(--gutter) 14vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 40rem;
+}
+.game > .step:nth-of-type(1) { grid-row: 1; }
+.game > .step:nth-of-type(2) { grid-row: 2; }
+.game > .step:nth-of-type(3) { grid-row: 3; }
+.game > .step:nth-of-type(4) { grid-row: 4; }
+.game > .step:nth-of-type(5) { grid-row: 5; }
+.game > .step:nth-of-type(6) { grid-row: 6; }
+
+.hero-day, .beat-step {
+  font-weight: 700;
+  color: var(--lime);
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font: 900 clamp(3.2rem, 8vw, 7rem)/.92 var(--font);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.hero-promise {
+  margin-top: 22px;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.25;
+  max-width: 24em;
+  text-wrap: balance;
+}
+.hero-sub { margin-top: 14px; color: var(--muted); max-width: 32em; }
+.soon {
+  margin-top: 26px;
+  align-self: flex-start;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--lime);
+  color: var(--lime);
+  font-weight: 700;
+}
+
+.ch h2, .kept h2 {
+  font: 800 clamp(2.1rem, 3.8vw, 3.4rem)/1.02 var(--font);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin-bottom: 18px;
+}
+.ch p, .kept p { max-width: 31em; text-wrap: pretty; }
+.ch p + p { margin-top: 12px; }
+.card { display: flex; flex-direction: column; }
+.aside {
+  padding-left: 14px;
+  border-left: 3px solid var(--lime);
+  font-weight: 500;
+}
+
+/* Watch: the screenshot inside a drawn case */
+.watch {
+  margin: 40px 0 0;
+  width: clamp(190px, 17vw, 240px);
+  padding: 14px;
+  border-radius: 58px;
+  background: #222326;
+  box-shadow:
+    0 0 0 2px #3A3B3F inset,
+    0 30px 60px -20px rgba(0, 0, 0, .8);
+  position: relative;
+}
+.watch::after { /* crown */
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: 26%;
+  width: 9px;
+  height: 46px;
+  border-radius: 4px;
+  background: #3A3B3F;
+}
+.watch img { border-radius: 44px; width: 100%; }
+
+/* Lock Screen card */
+.lock { margin: 40px 0 0; max-width: 420px; }
+.lock img { border-radius: 28px; width: 100%; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .8); }
+
+/* ---------- After the game ---------- */
+.after { background: var(--black); }
+.kept {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: clamp(90px, 12vw, 150px) var(--gutter) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 40px 64px;
+  align-items: center;
+}
+.phone {
+  margin: 0;
+  justify-self: center;
+  width: clamp(240px, 22vw, 300px);
+  padding: 9px;
+  border-radius: 46px;
+  background: #1A1A1C;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .09) inset, 0 40px 80px -20px rgba(212, 240, 15, .14);
+}
+.phone img { border-radius: 38px; width: 100%; }
+
+.rest, .start, .faq {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: clamp(80px, 10vw, 130px) var(--gutter) 0;
+}
+.rest h2, .start h2, .faq h2 {
+  font: 800 clamp(1.9rem, 3.2vw, 2.7rem)/1.05 var(--font);
+  letter-spacing: -0.03em;
+  margin-bottom: 30px;
+}
+.rest-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 40px;
+}
+.rest-grid li { padding-top: 16px; border-top: 2px solid var(--surface); }
+.rest-grid li::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.rest-grid h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+.rest-grid p { font-size: .98rem; color: var(--muted); max-width: 26em; }
+
+/* How a game starts: a real sequence, so it is numbered */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 40px;
+  counter-reset: step;
+}
+.steps li { counter-increment: step; position: relative; padding-left: 62px; }
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--black);
+  font: 900 1.35rem/1 var(--font);
+}
+.steps h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.steps p { color: var(--muted); font-size: .98rem; }
+
+.faq details { border-top: 1px solid rgba(255, 255, 255, .14); max-width: 46rem; }
+.faq details:last-of-type { border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 0;
+  font-weight: 700;
+  font-size: 1.08rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--lime);
+  border-bottom: 2px solid var(--lime);
+  transform: rotate(45deg) translate(-3px, -3px);
+  transition: transform .25s var(--ease);
+}
+.faq details[open] summary::after { transform: rotate(225deg) translate(-3px, -3px); }
+.faq details p { padding: 0 0 18px; color: var(--muted); max-width: 38em; }
+
+/* Close: the next first serve */
+.close {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: clamp(100px, 14vw, 180px) var(--gutter) clamp(60px, 8vw, 100px);
+  position: relative;
+}
+.close-call {
+  font: 900 clamp(6rem, 24vw, 19rem)/.8 var(--font);
+  letter-spacing: -0.06em;
+  color: var(--lime);
+  margin-bottom: 28px;
+}
+.close h2 {
+  font: 800 clamp(2rem, 4.4vw, 3.6rem)/1.02 var(--font);
+  letter-spacing: -0.035em;
+  max-width: 15em;
+  text-wrap: balance;
+  margin-bottom: 14px;
+}
+.close p:not(.close-call) { color: var(--muted); font-size: 1.1rem; max-width: 30em; }
+
+/* Tail */
+.page-tail {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: 20px var(--gutter) max(28px, env(safe-area-inset-bottom));
+  --rule: rgba(255, 255, 255, .14);
+}
+.more-apps { padding-top: 36px; border-top: 1px solid var(--rule); }
+.more-title { font-size: 1rem; font-weight: 700; margin: 0 0 18px; }
+.more-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.more-card {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 18px 18px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: border-color .2s var(--ease);
+}
+.more-card:hover { border-color: var(--lime); }
+.more-card strong { font-size: 1.02rem; line-height: 1.25; }
+.more-card span { font-size: .92rem; line-height: 1.45; color: var(--muted); }
+.app-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-top: 36px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: .92rem;
+}
+.legal { display: flex; gap: 20px; }
+.legal a, .contact a { min-height: 44px; display: inline-flex; align-items: center; color: var(--lime); text-underline-offset: 3px; }
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; color: var(--muted); }
+
+/* ---------- Phone width: the court fills the screen, chapters scroll over it ---------- */
+@media (max-width: 819.98px) {
+  .game { grid-template-columns: minmax(0, 1fr); }
+  .court-panel { grid-column: 1; }
+  .court-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 60%, rgba(0,0,0,.35) 100%);
+    pointer-events: none;
+  }
+  /* The court takes the top of the screen; each chapter's card rises over its lower part. */
+  .court { height: 54%; top: 5%; }
+  .call { top: 32%; }
+  .call-num { font-size: clamp(2rem, 11vw, 3rem); }
+  .step {
+    grid-column: 1;
+    position: relative;
+    z-index: 1;
+    max-width: none;
+    justify-content: flex-end;
+    padding: 62svh 12px 8svh;
+  }
+  .hero { padding-top: 46svh; }
+  .hero h1 { font-size: clamp(2.6rem, 13vw, 3.4rem); }
+  .hero-promise { font-size: 1.15rem; margin-top: 14px; }
+  .hero-sub { font-size: .98rem; }
+  .card {
+    background: rgba(0, 0, 0, .9);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 22px 20px 26px;
+    box-shadow: 0 -10px 40px -10px rgba(0, 0, 0, .6);
+  }
+  .card .aside { color: var(--lime); }
+  .soon { padding: 8px 14px; font-size: .95rem; }
+  .watch { margin: 26px auto 0; width: min(56vw, 220px); }
+  .lock { margin-top: 26px; }
+
+  .kept { grid-template-columns: minmax(0, 1fr); }
+  .phone { width: min(74vw, 290px); }
+  .rest-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 20px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .rest-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .more-grid { grid-template-columns: minmax(0, 1fr); }
+  .pb-studio { font-size: .92rem; }
+}
+
+/* ---------- Motion (only with JS, only if the reader allows it) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* One page-load moment: the first serve. */
+  .js .hero > * { animation: rise .9s var(--ease) both; }
+  .js .hero > :nth-child(2) { animation-delay: .1s; }
+  .js .hero > :nth-child(3) { animation-delay: .22s; }
+  .js .hero > :nth-child(4) { animation-delay: .32s; }
+  .js .hero > :nth-child(5) { animation-delay: .42s; }
+  .js .court .ball { animation: toss 1.4s var(--ease) .2s both; }
+
+  .pb-motion .court .ball { transition: cx .45s var(--ease), cy .45s var(--ease); }
+  .pb-motion .court .serve-path { transition: d .45s var(--ease); }
+  .pb-motion .call-num.is-tick { animation: tick .32s var(--ease); }
+
+  /* Screens arrive as their chapter does (story.1.js adds .is-in). */
+  .pb-motion .watch, .pb-motion .lock, .pb-motion .phone {
+    opacity: 0;
+    transform: translate3d(0, 60px, 0) rotate(-3deg);
+    transition: opacity .8s var(--ease) .1s, transform 1s var(--ease) .1s;
+  }
+  .pb-motion .is-in { opacity: 1; transform: none; }
+
+  @supports (animation-timeline: view()) {
+    .close-call { animation: serve-in linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes toss { 0% { transform: translateY(0); } 45% { transform: translateY(-34px); } 100% { transform: none; } }
+@keyframes tick { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes serve-in { from { transform: translateX(-12%); opacity: .2; } to { transform: none; opacity: 1; } }

@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pickleball Score Watch — Apple Watch Score Keeper App</title>
-<meta name="description" content="Pickleball Score Watch is a score keeper for Apple Watch. One tap per rally tracks the score, the serve and the call. Phone stays in the bag. Coming soon.">
+<meta name="description" content="Pickleball Score Watch is a score keeper for Apple Watch. One tap per rally tracks the score, the server and the call, 0-0-2 to 11-7. Phone stays in the bag. Coming soon.">
 <link rel="canonical" href="https://apestudios.app/pickleball/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="APE Studios">
 <meta property="og:title" content="Pickleball Score Watch — Apple Watch Score Keeper App">
-<meta property="og:description" content="Score on your wrist. Phone in the bag. Coming soon to Apple Watch.">
+<meta property="og:description" content="Score on your wrist. Phone in the bag. One tap per rally, and the call is always right. Coming soon to Apple Watch.">
 <meta property="og:url" content="https://apestudios.app/pickleball/">
 <meta property="og:image" content="https://apestudios.app/assets/og/pickleball.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": "Pickleball Score Watch",
-  "description": "A pickleball score keeper for Apple Watch. One tap per rally tracks the score, the serve and the call. Coming soon.",
+  "description": "A pickleball score keeper for Apple Watch. One tap per rally tracks the score, the server and the call, with a light iPhone companion for history and stats. Coming soon.",
   "url": "https://apestudios.app/pickleball/",
   "image": "https://apestudios.app/assets/og/pickleball.jpg",
   "operatingSystem": "watchOS, iOS",
@@ -32,55 +32,217 @@
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Syne:wght@600;700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/studio/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/ape.15.css">
-<link rel="stylesheet" href="/themes/pickleball.css">
+<link rel="stylesheet" href="/pickleball/story.1.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="/pickleball/story.1.js" defer></script>
 <script src="/visits.1.js" defer></script>
 </head>
-<body class="theme-pickleball page">
-  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
-  <div class="landing-stage">
-    <div class="page-chrome">
-      <a class="studio-link" href="/">← APE Studios</a>
-      <div class="app-hero">
-        <div class="app-copy">
-          <span class="app-chip">Apple Watch · Coming soon</span>
-          <h1>Pickleball Score Watch</h1>
-          <p class="lede">Score on your wrist. Phone in the bag. An Apple Watch scorer for pickleball, with a thin iPhone companion when you need it.</p>
-          <ul class="points">
-            <li>Lime = serving side — readable in sunlight</li>
-            <li>Callout score is the hero everywhere</li>
-            <li>Live Activities when the phone stays pocketed</li>
-          </ul>
-        </div>
-        <div class="app-visual">
-          <img class="frame-art" src="/assets/pickleball/score.svg" width="420" height="280" alt="Score callout showing 9-4-2 with serving side in lime" fetchpriority="high">
-        </div>
-      </div>
-      <section class="app-more" aria-label="About Pickleball Score Watch">
-        <div>
-          <h2>What Pickleball Score Watch does</h2>
-          <p>Pickleball Score Watch is a score keeper for Apple Watch. One tap per rally and the watch tracks the score, who is serving and the server number, so the call is always right: 0-0-2 to open, 9-4-2 near the end.</p>
-          <p>The serving side is always lime, readable in sunlight, with a game timer and haptics alongside.</p>
-          <p>The phone stays in the bag. A light iPhone companion keeps your match history, stats and settings, and shows a Live Activity while you play.</p>
-        </div>
-        <div>
-          <h2>Questions</h2>
-          <h3>Does it score doubles and singles?</h3>
-          <p>Yes. Doubles side-out scoring with the three-number call, singles side-out, and rally scoring.</p>
-          <h3>Can I play to 15 or 21?</h3>
-          <p>Yes. Games go to 11, 15 or 21, with win-by-two on or off.</p>
-          <h3>Do I need my iPhone on court?</h3>
-          <p>No. Scoring runs on the watch. You can also start and score a game from the phone when the watch isn’t around.</p>
-          <h3>Do I need an account?</h3>
-          <p>No accounts, and no ads.</p>
-          <h3>When is it out?</h3>
-          <p>Soon, on the App Store.</p>
-        </div>
-      </section>
+<body class="pb">
+
+<header class="pb-bar">
+  <a class="pb-brand" href="/pickleball/">Pickleball Score Watch</a>
+  <a class="pb-studio" href="/">APE Studios</a>
+</header>
+
+<main>
+<div class="game">
+
+  <!-- The court: one drawing, sticky, follows the game. data-call on each chapter sets it. -->
+  <div class="court-panel" aria-hidden="true">
+    <svg class="court" viewBox="0 0 300 560" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <radialGradient id="sun" cx="78%" cy="8%" r="80%">
+          <stop offset="0" stop-color="#FFF6D8" stop-opacity=".28"/>
+          <stop offset=".55" stop-color="#FFF6D8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect class="surround" x="0" y="0" width="300" height="560"/>
+      <!-- 20 x 44 ft court at 10 px/ft, centred -->
+      <g transform="translate(50 60)">
+        <rect class="surface" x="0" y="0" width="200" height="440"/>
+        <rect class="half half-them" x="0" y="0" width="200" height="220"/>
+        <rect class="half half-us is-serving" x="0" y="220" width="200" height="220"/>
+        <g class="lines">
+          <rect x="0" y="0" width="200" height="440"/>
+          <line x1="0" y1="150" x2="200" y2="150"/>
+          <line x1="0" y1="290" x2="200" y2="290"/>
+          <line x1="100" y1="0" x2="100" y2="150"/>
+          <line x1="100" y1="290" x2="100" y2="440"/>
+        </g>
+        <line class="net" x1="-14" y1="220" x2="214" y2="220"/>
+        <text class="side-label" x="100" y="40">Priya &amp; Marcus</text>
+        <text class="side-label on-lime" x="100" y="412">You &amp; Maya</text>
+        <path class="serve-path" d="M150 452 L50 220"/>
+        <circle class="ball" cx="150" cy="452" r="8"/>
+      </g>
+      <rect x="0" y="0" width="300" height="560" fill="url(#sun)" pointer-events="none"/>
+    </svg>
+    <div class="call">
+      <p class="call-num"><span class="call-text">0-0-2</span></p>
+      <p class="call-who"><span class="call-side">You &amp; Maya serve</span> <span class="call-clock">0:00</span></p>
     </div>
   </div>
+
+  <!-- 1. Saturday, court 3 -->
+  <section class="hero step" data-call="0" aria-labelledby="hero-title">
+    <div class="card">
+      <p class="hero-day">Saturday, 10 a.m., court 3</p>
+      <h1 id="hero-title">Who’s serving?</h1>
+      <p class="hero-promise">The score, the server and the call, on your wrist. Your phone stays in the bag.</p>
+      <p class="hero-sub">Pickleball Score Watch is a score keeper for Apple Watch, with a light iPhone app for your history and stats. This is one game with it: you and Maya against Priya and Marcus, doubles to 11.</p>
+      <p class="soon">Coming soon to Apple Watch and iPhone</p>
+    </div>
+  </section>
+
+  <!-- 2. Start -->
+  <section class="ch step" data-call="0" aria-labelledby="start-title">
+    <div class="card">
+      <p class="beat-step">The first serve</p>
+      <h2 id="start-title">Doubles to 11. We serve.</h2>
+      <p>Pick the rules, say who serves first, tap Start. The watch opens on 0-0-2, the call every game starts with, so nobody has to remember why it isn’t 0-0-1.</p>
+      <figure class="watch">
+        <img src="/assets/pickleball/watch-start-1.webp" width="416" height="496" loading="lazy" decoding="async" alt="The Start screen on Apple Watch: 0-0-2, Doubles to 11 win by 2, We serve selected, and a lime Start button">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. One tap per rally -->
+  <section class="ch step" data-call="17" aria-labelledby="tap-title">
+    <div class="card">
+      <p class="beat-step">Seven minutes in</p>
+      <h2 id="tap-title">One tap per rally. 9-4-2.</h2>
+      <p>Win the rally, tap the top half. Lose it, tap the bottom. The watch moves the score, the server number and the side-out for you, and the side that serves is lit lime, big enough to read in the sun.</p>
+      <p class="aside">Every point is a light tap on your wrist. A side-out feels different, so you know without looking.</p>
+      <figure class="watch">
+        <img src="/assets/pickleball/watch-9-4-2-1.webp" width="416" height="496" loading="lazy" decoding="async" alt="The score on Apple Watch at 7:52: us 9 in lime and serving, them 4, the call 9-4-2">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. Phone in the bag -->
+  <section class="ch step" data-call="17" aria-labelledby="bag-title">
+    <div class="card">
+      <p class="beat-step">Meanwhile, by the fence</p>
+      <h2 id="bag-title">The phone stays in the bag.</h2>
+      <p>Nothing to unlock between points. If you do pick up your iPhone, the live score is already on the Lock Screen and in the Dynamic Island.</p>
+      <figure class="lock">
+        <img src="/assets/pickleball/live-9-4-2-1.webp" width="1206" height="520" loading="lazy" decoding="async" alt="The Live Activity on the iPhone Lock Screen: us 9, them 4, live, 9-4-2, server 2, 7:52, to 11">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5. Side-out -->
+  <section class="ch step" data-call="19" aria-labelledby="side-title">
+    <div class="card">
+      <p class="beat-step">Two rallies later</p>
+      <h2 id="side-title">Side-out. Nobody argues.</h2>
+      <p>Priya and Marcus take the serve back. The lime moves to their half, the call turns around to 5-9-1, and the watch says who serves next. The score is the one thing nobody on court has to keep in their head.</p>
+      <p class="aside">Mis-tapped? Undo is right there on the score.</p>
+      <figure class="watch">
+        <img src="/assets/pickleball/watch-5-9-1-1.webp" width="416" height="496" loading="lazy" decoding="async" alt="The score on Apple Watch after a side-out: them 5 in lime and serving, us 9, the call 5-9-1">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 6. Game -->
+  <section class="ch step" data-call="25" aria-labelledby="won-title">
+    <div class="card">
+      <p class="beat-step">Twelve minutes, one second</p>
+      <h2 id="won-title">11-7. Save.</h2>
+      <p>Game point comes with its own buzz. One tap saves the game, and it’s logged as a Pickleball workout in Apple Health.</p>
+      <figure class="watch">
+        <img src="/assets/pickleball/watch-won-11-7-1.webp" width="416" height="496" loading="lazy" decoding="async" alt="The game summary on Apple Watch: We won, 11-7, 12:01, Doubles to 11, and a lime Save button">
+      </figure>
+    </div>
+  </section>
+
+</div>
+
+<!-- After the game: the page goes black, like the app -->
+<div class="after">
+
+  <section class="kept" aria-labelledby="kept-title">
+    <div class="kept-copy">
+      <p class="beat-step">Back at the bench</p>
+      <h2 id="kept-title">Every game is kept.</h2>
+      <p>The game is on your iPhone before you’ve found your water bottle. History keeps the score, the rules, how long it took and who won. Add Maya as your partner and Priya and Marcus as the other side, and Stats starts to show who you win with.</p>
+    </div>
+    <figure class="phone">
+      <img src="/assets/pickleball/phone-history-1.webp" width="600" height="1305" loading="lazy" decoding="async" alt="History on iPhone: the 11-7 doubles game on Saturday, Dec 5 at 10:01 AM on top, marked W, then earlier games">
+    </figure>
+  </section>
+
+  <section class="rest" aria-labelledby="rest-title">
+    <h2 id="rest-title">Also on court</h2>
+    <ul class="rest-grid">
+      <li>
+        <h3>Every way you play</h3>
+        <p>Doubles side-out with the 0-0-2 call, singles side-out, and rally scoring.</p>
+      </li>
+      <li>
+        <h3>To 11, 15 or 21</h3>
+        <p>Win by 2 on or off.</p>
+      </li>
+      <li>
+        <h3>Stats by partner</h3>
+        <p>Win rate, streaks, average game length, your record with each partner and against each opponent.</p>
+      </li>
+      <li>
+        <h3>Share the final</h3>
+        <p>Score a game on your iPhone and share the result as an image.</p>
+      </li>
+      <li>
+        <h3>On your watch face</h3>
+        <p>A complication shows your last result. A game picks up where it was if the app closes mid-match.</p>
+      </li>
+      <li>
+        <h3>No watch with you?</h3>
+        <p>Start and score the game on your iPhone instead. Everything syncs through your own iCloud.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="start" aria-labelledby="how-title">
+    <h2 id="how-title">How a game starts</h2>
+    <ol class="steps">
+      <li><h3>Open it on your watch</h3><p>Or start it from New game on your iPhone.</p></li>
+      <li><h3>Pick the rules and who serves</h3><p>Doubles, singles or rally, to 11, 15 or 21.</p></li>
+      <li><h3>Tap Start</h3><p>Then one tap per rally until somebody wins.</p></li>
+    </ol>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions</h2>
+    <details>
+      <summary>Do I need my iPhone on court?</summary>
+      <p>No. Scoring runs on the watch. The iPhone keeps your history and stats, and can score a game when your watch isn’t around.</p>
+    </details>
+    <details>
+      <summary>Does it score doubles and singles?</summary>
+      <p>Yes. Doubles side-out scoring with the three-number call, singles side-out, and rally scoring.</p>
+    </details>
+    <details>
+      <summary>What if I tap the wrong side?</summary>
+      <p>Tap undo on the score screen and the last rally comes back off.</p>
+    </details>
+    <details>
+      <summary>Do I need an account?</summary>
+      <p>No account, no ads and no tracking. Your games sync through your own iCloud.</p>
+    </details>
+    <details>
+      <summary>When is it out?</summary>
+      <p>Soon, on the App Store.</p>
+    </details>
+  </section>
+
+  <section class="close" aria-labelledby="close-title">
+    <p class="close-call" aria-hidden="true">0-0-2</p>
+    <h2 id="close-title">Next Saturday, the call is on your wrist.</h2>
+    <p>Pickleball Score Watch is coming soon to the App Store, for Apple Watch and iPhone.</p>
+  </section>
+
   <div class="page-tail">
     <nav class="more-apps" aria-label="More from APE Studios">
       <h2 class="more-title">More from APE Studios</h2>
@@ -111,5 +273,7 @@
       <p class="contact"><a href="mailto:support@apestudios.app">support@apestudios.app</a> <a href="/privacy/">Website privacy</a> <span>© 2026 APE Studios</span></p>
     </footer>
   </div>
+</div>
+</main>
 </body>
 </html>
