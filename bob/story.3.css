@@ -187,8 +187,8 @@ a:focus-visible, summary:focus-visible {
 .ch-flip .back-msg { order: 2; }
 .ch-flip .back::before { right: auto; left: calc(var(--side, 300px) + clamp(32px, 5vw, 72px) / 2 + clamp(28px, 4.5vw, 64px)); }
 .ch-flip .postmark { right: auto; left: clamp(18px, 4vw, 56px); transform: rotate(7deg); }
-.ch:has(.dial) { --side: clamp(220px, 24vw, 300px); }
-.dial { width: clamp(220px, 24vw, 300px); color: var(--ink); }
+/* The dial sits under the words; the phone beside them shows the loop it drew. */
+.dial { width: clamp(210px, 20vw, 260px); margin-top: clamp(24px, 3vw, 36px); color: var(--ink); }
 .dial svg { width: 100%; overflow: visible; }
 .dial-track { fill: none; stroke: rgba(35, 32, 28, .14); stroke-width: 18; stroke-linecap: round; }
 .dial-fill {
@@ -222,6 +222,10 @@ a:focus-visible, summary:focus-visible {
 .ch-scene .scene { transform: rotate(-2.4deg); position: relative; z-index: 1; max-width: 400px; }
 .ch-scene .back { grid-template-columns: minmax(0, 1fr); margin-left: -56px; padding-left: calc(56px + clamp(28px, 4.5vw, 64px)); }
 .ch-scene .back::before { display: none; }
+/* With a phone on the card too, the illustration gives up some width. */
+.ch-scene:has(.phone) { grid-template-columns: minmax(0, .46fr) minmax(0, 1fr); }
+.ch-scene .back:has(.phone) { grid-template-columns: minmax(0, 1fr) auto; }
+.ch-scene .phone { --w: clamp(210px, 18vw, 260px); }
 
 /* Keep it: the passport card itself, pinned to the postcard. */
 .ch:has(.stamp-page) { --side: clamp(260px, 30vw, 380px); }
@@ -407,10 +411,10 @@ a:focus-visible, summary:focus-visible {
   .ch-flip .postmark { left: auto; right: 18px; }
   .phone, .dial, .stamp-page { justify-self: center; margin-top: 40px; }
   .phone { width: min(72vw, 280px); }
-  .dial { width: min(76vw, 300px); }
+  .dial { width: min(76vw, 300px); margin-inline: auto; }
   .stamp-page { width: min(88%, 380px); }
 
-  .ch-scene { grid-template-columns: minmax(0, 1fr); }
+  .ch-scene, .ch-scene:has(.phone), .ch-scene .back:has(.phone) { grid-template-columns: minmax(0, 1fr); }
   .ch-scene .scene { width: min(86%, 360px); justify-self: center; }
   .ch-scene .back { margin: -48px 0 0; padding-left: clamp(28px, 4.5vw, 64px); padding-top: 88px; }
 
