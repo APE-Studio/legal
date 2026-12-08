@@ -41,13 +41,13 @@
             var nTop = next.getBoundingClientRect().top - mid;
             var nW = parseInt(next.getAttribute("data-week"), 10) || w;
             var span = nTop - top;
-            // Count up over the last third before the next section.
-            var p = span > 0 ? (-top - span * 0.66) / (span * 0.34) : 0;
+            // Count up over the last fifth before the next section.
+            var p = span > 0 ? (-top - span * 0.8) / (span * 0.2) : 0;
             if (p > 0) week = Math.round(w + Math.min(1, p) * (nW - w));
           }
         }
       }
-      if (after && after.getBoundingClientRect().top < mid) week = 29;
+      if (after && after.getBoundingClientRect().top < mid) week = 30;
       if (week !== last) {
         last = week;
         num.textContent = week;

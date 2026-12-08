@@ -22,7 +22,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--ground);
@@ -222,9 +222,6 @@ a:focus-visible, summary:focus-visible {
 }
 .phone img { border-radius: 36px; width: 100%; }
 .ch-flip .phone { margin-left: auto; }
-/* A cropped part of a screen, when the whole screen would say the wrong week */
-.phone.crop { width: clamp(280px, 26vw, 360px); border-radius: 30px; }
-.phone.crop img { border-radius: 22px; }
 
 /* Week 20: the quiet, dark chapter */
 .ch-dark { background: var(--ink); color: #DCD0C6; }
@@ -491,7 +488,6 @@ a:focus-visible, summary:focus-visible {
   .ch-body { padding: 32px 0 80px; gap: 88px; }
   .ch-flip .beat { margin-left: 0; }
   .phone, .ch-flip .phone { margin: 36px auto 0; width: min(72vw, 280px); }
-  .phone.crop { width: min(86vw, 340px); }
 
   .rest-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 20px; }
   .steps { grid-template-columns: minmax(0, 1fr); }
@@ -550,3 +546,11 @@ a:focus-visible, summary:focus-visible {
 
 /* Without JS the rail has nothing to show. */
 html:not(.js) .rail { display: none; }
+
+/* Smooth scrolling and the rail's own movement, only if the reader allows motion. */
+@media (prefers-reduced-motion: reduce) {
+  .rail, .rail-ticks i { transition: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
