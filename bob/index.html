@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bob: Cynical AI Travel Guide — Audio Walking Tours</title>
 <meta name="description" content="Bob is an AI audio travel guide with a dry sense of humour. Tap a pin and he tells you the true story of the place out loud, or draws you a walk nearby.">
 <link rel="canonical" href="https://apestudios.app/bob/">
@@ -35,67 +35,245 @@
 <meta name="theme-color" content="#F4E9D5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/studio/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/ape.15.css">
-<link rel="stylesheet" href="/themes/bob.css">
+<link rel="preload" as="image" href="/assets/bob/story-soho.webp" fetchpriority="high">
+<link rel="stylesheet" href="/bob/story.3.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="/bob/story.1.js" defer></script>
 <script src="/visits.1.js" defer></script>
 </head>
-<body class="theme-bob page">
-  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
-  <div class="landing-stage">
-    <div class="page-chrome">
-      <a class="studio-link" href="/">← APE Studios</a>
-      <div class="app-hero">
-        <div class="app-copy">
-          <span class="app-chip is-live">iPhone · On the App Store</span>
-          <h1>Bob: Cynical AI Travel Guide</h1>
-          <p class="lede">A map, a button, and a narrator who tells you about the places around you with a dry sense of humour. The tour guide who’s over it — and somehow still useful.</p>
-          <ul class="points">
-            <li>Places around you, narrated with stand-up timing</li>
-            <li>Postcard world: ink outlines, stamps, card stock</li>
-            <li>Cynical, warm, never punching down at you</li>
-          </ul>
-          <p class="badges">
-            <a href="https://apps.apple.com/app/id6808541503">
-              <img alt="Download on the App Store" width="120" height="40" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83">
-            </a>
-          </p>
-        </div>
-        <div class="app-visual">
-          <img class="frame-art" src="/assets/bob/postcard.svg" width="480" height="320" alt="Postcard stamp motif for Bob" fetchpriority="high">
-        </div>
-      </div>
-      <section class="app-more" aria-label="About Bob">
-        <div>
-          <h2>What Bob does</h2>
-          <p>Bob is an audio travel guide. Open the map and every pin is a place with a story. Tap one and Bob tells you what really happened there, out loud, in about forty seconds.</p>
-          <p>Short on time? Tell Bob how long you have and he draws a walk from where you’re standing, past the best stories nearby and back again.</p>
-          <p>He also knows where locals eat and drink, and stamps a passport for every country you’ve heard a story in.</p>
-        </div>
-        <div>
-          <h2>Questions</h2>
-          <h3>Which cities does Bob cover?</h3>
-          <p>Guided walks in Tel Aviv, London, Paris, Prague and Rome. Single stories work almost everywhere else.</p>
-          <h3>Do I have to stare at my phone?</h3>
-          <p>No. Pocket it. Bob keeps talking with the screen locked. If you’d rather read along, the words light up as he says them.</p>
-          <h3>Do I need an account?</h3>
-          <p>No. Sign in if you like; guests get the same tour.</p>
-          <h3>What happens to my location?</h3>
-          <p>It is only used to find what’s near you. Bob keeps no history of where you’ve been. No ads, no trackers.</p>
-          <h3>Is Bob free?</h3>
-          <p>Your first stories are free. After that, Bob Weekly or Bob Yearly gives you unlimited stories.</p>
-        </div>
-      </section>
+<body class="bb">
+
+<!-- One postmark, drawn once and reused by every chapter with its own place and time. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="pm-top" d="M 22 60 A 38 38 0 0 1 98 60" />
+    <path id="pm-bottom" d="M 18 60 A 42 42 0 0 0 102 60" />
+  </defs>
+</svg>
+
+<header class="bb-bar">
+  <a class="bb-brand" href="/bob/" aria-label="Bob: Cynical AI Travel Guide">
+    <img src="/assets/bob/icon-160.webp" width="40" height="40" alt="">
+    <span>Bob</span>
+  </a>
+  <a class="bb-studio" href="/">APE Studios</a>
+</header>
+
+<main>
+
+  <!-- London, day two -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="hero-scene">London, day two. Another placard.</p>
+      <h1 id="hero-title">A guide who’s over it.</h1>
+      <p class="hero-lede">Bob is an AI audio guide for iPhone. Tap a place on the map and he tells you the one bit worth hearing, out loud, in about forty seconds. Dry, a little cynical, never at your expense.</p>
+      <p class="store">
+        <a class="store-badge" href="https://apps.apple.com/app/id6808541503" target="_blank" rel="noopener">
+          <img alt="Download on the App Store" width="150" height="50" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83">
+        </a>
+      </p>
     </div>
-  </div>
+    <figure class="hero-card">
+      <img src="/assets/bob/story-soho.webp" srcset="/assets/bob/story-soho-540.webp 540w, /assets/bob/story-soho.webp 864w" sizes="(min-width: 860px) 34vw, 86vw" width="864" height="1536" alt="Illustration: a woman in a mustard coat and teal scarf walks down a London street of brick shops and a red phone box, earbuds in, smiling" fetchpriority="high">
+    </figure>
+  </section>
+
+  <!-- 1. Hear it -->
+  <section class="ch" id="hear" aria-labelledby="hear-title">
+    <article class="back">
+      <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" /><circle cx="60" cy="60" r="31" />
+        <text><textPath href="#pm-top" startOffset="50%">GREAT RUSSELL ST</textPath></text>
+        <text class="pm-time" x="60" y="66">14:20</text>
+        <text><textPath href="#pm-bottom" startOffset="50%">LONDON WC1</textPath></text>
+      </svg>
+      <div class="back-msg">
+        <p class="place">The British Museum</p>
+        <h2 id="hear-title">Nine paragraphs on the placard. Forty seconds from Bob.</h2>
+        <p>Every pin on the map is a place with a story: a mummy with a reputation, a statue from Rapa Nui, a lion from Knidos. Tap one, press play, and Bob tells you what really happened there.</p>
+        <blockquote class="bob-says">
+          <img src="/assets/bob/bob-face-240.webp" width="56" height="56" alt="">
+          <p>“I’ve read everything ever written about the street you’re standing on, so you don’t have to.”</p>
+        </blockquote>
+        <p class="aside">Pocket the phone: he keeps talking with the screen locked. Rather read? The words light up as he says them.</p>
+      </div>
+      <figure class="phone">
+        <img src="/assets/bob/shot-narrate.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Bob telling the Elgin Marbles story inside the British Museum. The caption reads: “He even set up his own private museum, because nothing says British aristocracy like displaying other people’s ruins in your front room,” with “because” lit up as he says it">
+      </figure>
+    </article>
+  </section>
+
+  <!-- 2. Walk it -->
+  <section class="ch ch-flip" id="walk" aria-labelledby="walk-title">
+    <article class="back">
+      <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" /><circle cx="60" cy="60" r="31" />
+        <text><textPath href="#pm-top" startOffset="50%">BLOOMSBURY</textPath></text>
+        <text class="pm-time" x="60" y="66">15:05</text>
+        <text><textPath href="#pm-bottom" startOffset="50%">LONDON WC1</textPath></text>
+      </svg>
+      <div class="back-msg">
+        <p class="place">Out the front gate</p>
+        <h2 id="walk-title">Got thirty minutes? He draws you a loop.</h2>
+        <p>Tap the round button at the bottom of the map, turn the dial to the time you have, from 20 to 60 minutes, and tap again. Bob draws a walk from where you stand, past the best stories nearby and back. Walk up to a stop and its story starts.</p>
+      <figure class="dial" aria-hidden="true">
+        <svg viewBox="0 0 240 140">
+          <path class="dial-track" d="M 30 120 A 90 90 0 0 1 210 120" />
+          <path class="dial-fill" d="M 30 120 A 90 90 0 0 1 210 120" pathLength="100" />
+          <g class="dial-ticks"></g>
+          <circle class="dial-knob" cx="30" cy="120" r="13" />
+          <text class="dial-end" x="30" y="139">20</text>
+          <text class="dial-end" x="210" y="139">60</text>
+        </svg>
+        <p class="dial-read"><span class="dial-num" data-dial-to="30">30</span><span class="dial-unit">min</span></p>
+      </figure>
+      </div>
+      <figure class="phone">
+        <img src="/assets/bob/shot-loop.webp" width="600" height="1304" loading="lazy" decoding="async" alt="A 30-minute loop drawn through Soho and Covent Garden: “4 stops · 29 min round trip. Start when your legs are. I talk when we get somewhere.”">
+      </figure>
+    </article>
+  </section>
+
+  <!-- 3. Eat it -->
+  <section class="ch ch-scene" id="eat" aria-labelledby="eat-title">
+    <figure class="scene">
+      <img src="/assets/bob/story-lunch.webp" srcset="/assets/bob/story-lunch-540.webp 540w, /assets/bob/story-lunch.webp 864w" sizes="(min-width: 860px) 30vw, 86vw" width="864" height="1536" loading="lazy" decoding="async" alt="Illustration: the woman in the mustard coat at a busy restaurant counter, a cook handing her a plate under red lamps">
+    </figure>
+    <article class="back">
+      <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" /><circle cx="60" cy="60" r="31" />
+        <text><textPath href="#pm-top" startOffset="50%">SOHO</textPath></text>
+        <text class="pm-time" x="60" y="66">16:10</text>
+        <text><textPath href="#pm-bottom" startOffset="50%">LONDON W1</textPath></text>
+      </svg>
+      <div class="back-msg">
+        <p class="place">Late lunch</p>
+        <h2 id="eat-title">Hungry. Not for a tourist menu.</h2>
+        <p>Switch on Restaurants, Coffee or Bars and the map shows where locals actually eat and drink, each with a line from Bob on why it’s worth the walk. Hold a layer to see only that one.</p>
+      </div>
+      <figure class="phone">
+        <img src="/assets/bob/shot-venue.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Bob’s card for Soom, a Korean restaurant 596 metres away: “This spot features Korean dishes that locals actually eat, which is a refreshing change. Expect some serious juicy meats and a standout seafood pancake if you stop by.”">
+      </figure>
+    </article>
+  </section>
+
+  <!-- 4. Keep it -->
+  <section class="ch" id="keep" aria-labelledby="keep-title">
+    <article class="back">
+      <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" /><circle cx="60" cy="60" r="31" />
+        <text><textPath href="#pm-top" startOffset="50%">ON THE WAY HOME</textPath></text>
+        <text class="pm-time" x="60" y="66">20:45</text>
+        <text><textPath href="#pm-bottom" startOffset="50%">LONDON</textPath></text>
+      </svg>
+      <div class="back-msg">
+        <p class="place">The evening</p>
+        <h2 id="keep-title">Every story heard, stamped.</h2>
+        <p>Hear a story in a new country and Bob stamps your passport in ink. Been somewhere before you had him? Add it in pencil. Pencil is your word for it; ink is where Bob was with you.</p>
+      </div>
+      <figure class="stamp-page">
+        <img src="/assets/bob/shot-passport.webp" width="720" height="801" loading="lazy" decoding="async" alt="Bob’s passport: 4 in ink, the United Kingdom, France, Italy and Czechia; 4 in pencil, Spain, Greece, Portugal and the United States">
+      </figure>
+    </article>
+  </section>
+
+  <!-- The rest, short -->
+  <section class="rest" aria-labelledby="rest-title">
+    <h2 id="rest-title">Also in your pocket</h2>
+    <ul class="rest-grid">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10 6h4M9.5 14.5c1.5 1.4 3.5 1.4 5 0M8.5 12c2.2 2.6 4.8 2.6 7 0"/></svg>
+        <h3>Screen locked</h3>
+        <p>Bob keeps talking with the phone in your pocket.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h9"/><path d="M15.5 16h4.5" stroke-width="3"/></svg>
+        <h3>Read along</h3>
+        <p>The words light up as he says them.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 17c4-1 2-6 6-8l2.2-1.5"/></svg>
+        <h3>Cynic road here</h3>
+        <p>Pick a place on its card and Bob walks you there, past the stories on the way.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10l-5 7z"/><path d="M12 10.5V19M8 20.5h8"/></svg>
+        <h3>After six</h3>
+        <p>From 18:00 Bars becomes Nightlife, with the evening’s events on the map.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-11a6.5 6.5 0 0 1 13 0c0 5.6-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+        <h3>Walks in five cities</h3>
+        <p>Tel Aviv, London, Paris, Prague and Rome. Single stories work almost anywhere.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
+        <h3>No account needed</h3>
+        <p>Guests get the same tour. No ads, no trackers.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="start" aria-labelledby="start-title">
+    <h2 id="start-title">How to start</h2>
+    <ol class="steps">
+      <li><h3>Download it free</h3><p>Bob is on the App Store for iPhone.</p></li>
+      <li><h3>Let him see where you are</h3><p>The map fills with places near you, each with a story.</p></li>
+      <li><h3>Tap a pin, press play</h3><p>Or tap the button at the bottom and go for a walk.</p></li>
+    </ol>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions</h2>
+    <details>
+      <summary>Which cities does Bob cover?</summary>
+      <p>Guided walks in Tel Aviv, London, Paris, Prague and Rome. Single stories work almost everywhere else.</p>
+    </details>
+    <details>
+      <summary>Do I have to stare at my phone?</summary>
+      <p>No. Pocket it. Bob keeps talking with the screen locked. If you’d rather read along, the words light up as he says them.</p>
+    </details>
+    <details>
+      <summary>Where do the stories come from?</summary>
+      <p>From the place’s Wikipedia article. Bob reads all of it and keeps to what it says; he only picks the bit worth hearing.</p>
+    </details>
+    <details>
+      <summary>Do I need an account?</summary>
+      <p>No. Sign in if you like; guests get the same tour.</p>
+    </details>
+    <details>
+      <summary>What happens to my location?</summary>
+      <p>It is only used to find what’s near you. Bob keeps no history of where you’ve been. No ads, no trackers.</p>
+    </details>
+    <details>
+      <summary>Is Bob free?</summary>
+      <p>Your first stories are free. After that, Bob Weekly or Bob Yearly gives you unlimited stories.</p>
+    </details>
+  </section>
+
+  <!-- Close: the next postcard -->
+  <section class="close" aria-labelledby="close-title">
+    <div class="close-card">
+      <h2 id="close-title">Your next city has a placard too.</h2>
+      <p>Bob has already read it. Your first stories are free.</p>
+      <p class="store">
+        <a class="store-badge" href="https://apps.apple.com/app/id6808541503" target="_blank" rel="noopener">
+          <img alt="Download on the App Store" width="150" height="50" loading="lazy" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83">
+        </a>
+      </p>
+      <img class="close-bob" src="/assets/bob/bob-face-240.webp" width="120" height="120" loading="lazy" alt="Bob: a bearded man in a green beanie and round glasses">
+    </div>
+  </section>
+
   <div class="page-tail">
     <nav class="more-apps" aria-label="More from APE Studios">
       <h2 class="more-title">More from APE Studios</h2>
       <div class="more-grid">
         <a class="more-card" href="/offroad-gauges/">
           <strong>Offroad Gauges</strong>
-          <span>Know your angle. Keep the drive.</span>
+          <span>Find a trail, drive it, keep the day.</span>
         </a>
         <a class="more-card" href="/baby-bump/">
           <strong>Bump: Pregnancy Photo Album</strong>
@@ -115,8 +293,11 @@
       <nav class="legal" aria-label="Bob">
         <a href="privacy/">Privacy</a>
       </nav>
+      <p class="credits">Place stories are based on Wikipedia articles (CC BY-SA). Map data © Apple and its data providers. Elgin Marbles photo in the app screenshot: <a href="https://commons.wikimedia.org/wiki/File:Elgin-marbles-jan-2024.jpg">Jay.M</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
       <p class="contact"><a href="mailto:support@apestudios.app">support@apestudios.app</a> <a href="/privacy/">Website privacy</a> <span>© 2026 APE Studios</span></p>
     </footer>
   </div>
+
+</main>
 </body>
 </html>
