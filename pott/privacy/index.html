@@ -46,7 +46,7 @@
 <main>
 <p><em>A Dutch version of this policy is at <a href="nl/">apestudios.app/pott/privacy/nl/</a>. For users in the Netherlands the Dutch text applies; where the two versions differ, the Dutch text prevails.</em></p>
 
-<p><strong>Effective date:</strong> 1 December 2026<br>
+<p><strong>Effective date:</strong> 11 December 2026<br>
 <strong>Developer:</strong> APE Studios, operated by Isabel Maister<br>
 <strong>Contact:</strong> <a href="mailto:support@apestudios.app">support@apestudios.app</a><br>
 <strong>Published at:</strong> <a href="https://apestudios.app/pott/privacy/">https://apestudios.app/pott/privacy/</a></p>
@@ -105,7 +105,7 @@ and we will replace it.</p>
 </div>
 
 <h2>Sign in with Apple (treasurer)</h2>
-<p>The treasurer signs in with Apple when the team is first saved. Apple
+<p>The treasurer signs in with Apple before making a team. Apple
 gives us a stable user ID for the account and, the first time, the first
 name the treasurer chooses to share. <strong>Pott does not ask Apple for the
 email address.</strong> The first name is stored with the team and shown to
@@ -148,15 +148,25 @@ holds:</p>
   (with or without receipt)", "shared the player link", "opened or closed
   the subscription screen", "started a purchase or trial", "tapped Restore",
   "a player joined", "a player said they paid", "answered the notification
-  question", "deleted the account". Only names of screens and steps,
-  counts and labels like these.</li>
+  question", "deleted the account", "switched to the Fines tab", "set the
+  dues", "cancelled a booked line", "shared the season card (with or without
+  the euro figures)", "how a purchase ended (bought, cancelled, failed)".
+  Only names of screens, tabs and steps, counts and labels like these.</li>
+<li><strong>Crashes, freezes and errors</strong>: when Pott crashes or the
+  screen freezes for two seconds or more, iOS hands the app a report on a
+  later launch, and the app sends a short summary of it: the kind of crash
+  (two numbers) or how long the freeze lasted, and the one place in Pott's
+  own code where it happened. When something the user may notice fails (for
+  example no connection while saving), the app sends where it failed and a
+  short kind such as "offline" or a status number. Never an error message,
+  never anything from the screen.</li>
 <li><strong>Technical context</strong>: the app version and build, the iOS
   version, the iPhone model, whether the app came from the App Store or
   TestFlight (or is a developer build), the time, and two random IDs the app makes
   itself: one for this install and one for each time the app is opened.</li>
 </ul>
 <p>These records <strong>never contain a name, an amount, a team, a player or
-an account ID, or anything typed in</strong>. The install ID is not linked to
+an account ID, anything typed in, or an error message</strong>. The install ID is not linked to
 the treasurer's account, to a team or to RevenueCat's ID, and a reinstall
 makes a new one. Our server sees the IP address any internet request
 carries; it is not stored with the records.</p>
@@ -222,7 +232,7 @@ the Netherlands: the Autoriteit Persoonsgegevens).</p>
 <li><strong>No email address.</strong> Not asked from Apple, not asked from players.</li>
 <li><strong>No player accounts.</strong> No sign-up, no password, no profile.</li>
 <li><strong>No list of who owes what</strong> on the player page or in a player's app. Amounts are shown for one name at a time: the one picked (see Players above).</li>
-<li><strong>No advertising, no tracking, no advertising ID, no data brokers.</strong></li>
+<li><strong>No advertising, no tracking, no advertising ID, no data brokers.</strong> No third-party analytics or crash-reporting service: the records above go only to our own database.</li>
 <li><strong>No location, contacts or photo library access.</strong> A receipt is picked with the iOS photo picker, which needs no permission, and stays on the phone.</li>
 </ul>
 
